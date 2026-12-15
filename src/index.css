@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Montserrat', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-obsidian: #050505;
+  --color-carbon: #0D0D10;
+  --color-charcoal: #15151A;
+  --color-gold: #D4AF37;
+  --color-gold-light: #F5D061;
+  --color-gold-dark: #9A7B1C;
+  --color-crimson: #DC2626;
+  --color-crimson-glow: #EF4444;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #050505;
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Architectural Subtle Grid Background */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Splash Circuit Trace Draw Animation */
+@keyframes drawTrace {
+  0% {
+    stroke-dashoffset: 140;
+    opacity: 0.2;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+.circuit-trace-anim {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  animation: drawTrace 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Node Pulse Sequence */
+@keyframes nodePulseGold {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0px rgba(212, 175, 55, 0));
+  }
+  50% {
+    transform: scale(1.32);
+    filter: drop-shadow(0 0 8px rgba(245, 208, 97, 0.95));
+  }
+}
+@keyframes nodePulseCrimson {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0px rgba(220, 38, 38, 0));
+  }
+  50% {
+    transform: scale(1.32);
+    filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.95));
+  }
+}
+.node-pulse-gold {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: nodePulseGold 1.6s ease-in-out infinite;
+}
+.node-pulse-crimson {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: nodePulseCrimson 1.6s ease-in-out infinite;
+}
+
+/* Orbital Ring Spin */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes spinReverseSlow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+.orbit-cw {
+  transform-origin: 100px 100px;
+  animation: spinSlow 9s linear infinite;
+}
+.orbit-ccw {
+  transform-origin: 100px 100px;
+  animation: spinReverseSlow 13s linear infinite;
+}
+
+/* Sweeping Gold Scan Beam */
+@keyframes scanBeam {
+  0% {
+    transform: translateY(-68px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(68px);
+    opacity: 0;
+  }
+}
+.scan-beam-anim {
+  animation: scanBeam 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Live Crimson & Gold Beacon */
+@keyframes crimsonBeacon {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.75);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(220, 38, 38, 0);
+  }
+}
+.live-crimson-beacon {
+  animation: crimsonBeacon 1.8s infinite;
+}
+
+@keyframes activeCardGlow {
+  0%, 100% {
+    box-shadow: 0 0 24px -6px rgba(212, 175, 55, 0.22), 0 0 12px -4px rgba(220, 38, 38, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 34px -4px rgba(245, 208, 97, 0.36), 0 0 18px -2px rgba(239, 68, 68, 0.42);
+  }
+}
+.active-sprint-glow {
+  animation: activeCardGlow 3s ease-in-out infinite;
+}
+
+/* IntersectionObserver Scroll Reveal */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(20px) scale(0.99);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}

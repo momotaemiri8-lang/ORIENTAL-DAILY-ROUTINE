@@ -1,0 +1,3035 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#050505" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Oriental Router" />
+  <meta name="description" content="ORIENTAL // EXECUTIVE COMMAND ROUTER — 06:00 AM to 10:00 PM Daily Task & Alarm Router for Visual Music Artist, Graphic Designer, Content Creator & Researcher." />
+  <title>ORIENTAL // EXECUTIVE COMMAND ROUTER</title>
+
+  <!-- Dynamic PWA Manifest & Icons -->
+  <link id="dynamic-manifest" rel="manifest" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" />
+  <link id="dynamic-favicon" rel="icon" type="image/png" />
+
+  <!-- Google Fonts: Montserrat, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#050505',
+            carbon: '#0D0D10',
+            charcoal: '#15151A',
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#F5D061',
+              dark: '#9A7B1C',
+            },
+            crimson: {
+              DEFAULT: '#DC2626',
+              glow: '#EF4444',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- React 18 & Babel Standalone -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #050505;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Architectural Subtle Grid Background */
+    .bg-architectural-grid {
+      background-image:
+        linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Splash Circuit Trace Draw Animation */
+    @keyframes drawTrace {
+      0% {
+        stroke-dashoffset: 140;
+        opacity: 0.2;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+    .circuit-trace-anim {
+      stroke-dasharray: 140;
+      stroke-dashoffset: 140;
+      animation: drawTrace 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Node Pulse Sequence */
+    @keyframes nodePulseGold {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0px rgba(212, 175, 55, 0)); }
+      50% { transform: scale(1.32); filter: drop-shadow(0 0 8px rgba(245, 208, 97, 0.95)); }
+    }
+    @keyframes nodePulseCrimson {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0px rgba(220, 38, 38, 0)); }
+      50% { transform: scale(1.32); filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.95)); }
+    }
+    .node-pulse-gold {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: nodePulseGold 1.6s ease-in-out infinite;
+    }
+    .node-pulse-crimson {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: nodePulseCrimson 1.6s ease-in-out infinite;
+    }
+
+    /* Orbital Ring Spin */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverseSlow {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .orbit-cw {
+      transform-origin: 100px 100px;
+      animation: spinSlow 9s linear infinite;
+    }
+    .orbit-ccw {
+      transform-origin: 100px 100px;
+      animation: spinReverseSlow 13s linear infinite;
+    }
+
+    /* Sweeping Gold Scan Beam */
+    @keyframes scanBeam {
+      0% { transform: translateY(-68px); opacity: 0; }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.95; }
+      100% { transform: translateY(68px); opacity: 0; }
+    }
+    .scan-beam-anim {
+      animation: scanBeam 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* Live Crimson & Gold Beacon */
+    @keyframes crimsonBeacon {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.75); }
+      50% { box-shadow: 0 0 0 7px rgba(220, 38, 38, 0); }
+    }
+    .live-crimson-beacon {
+      animation: crimsonBeacon 1.8s infinite;
+    }
+
+    @keyframes activeCardGlow {
+      0%, 100% { box-shadow: 0 0 24px -6px rgba(212, 175, 55, 0.22), 0 0 12px -4px rgba(220, 38, 38, 0.28); }
+      50% { box-shadow: 0 0 34px -4px rgba(245, 208, 97, 0.36), 0 0 18px -2px rgba(239, 68, 68, 0.42); }
+    }
+    .active-sprint-glow {
+      animation: activeCardGlow 3s ease-in-out infinite;
+    }
+
+    /* IntersectionObserver Scroll Reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(20px) scale(0.99);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-white bg-architectural-grid selection:bg-gold selection:text-obsidian">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useMemo, useCallback } = React;
+
+    /* =========================================================================
+     * 1. CIRCUIT-HANDSHAKE EMBLEM SVG COMPONENT (BRAND LOGO)
+     * ========================================================================= */
+    function CircuitHandshakeEmblem({ size = 44, animated = false }) {
+      return (
+        <svg
+          width={size}
+          height={size}
+          viewBox="0 0 200 200"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="shrink-0 select-none"
+          aria-label="Oriental Circuit-Handshake Emblem"
+        >
+          <defs>
+            <linearGradient id="goldOrbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#F5D061" />
+              <stop offset="50%" stopColor="#D4AF37" />
+              <stop offset="100%" stopColor="#DC2626" />
+            </linearGradient>
+            <linearGradient id="scanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="rgba(212,175,55,0)" />
+              <stop offset="50%" stopColor="rgba(245,208,97,0.9)" />
+              <stop offset="100%" stopColor="rgba(220,38,38,0)" />
+            </linearGradient>
+          </defs>
+
+          {/* Pitch Black Circular Badge Base */}
+          <circle cx="100" cy="100" r="95" fill="#050505" stroke="#27272A" strokeWidth="2" />
+
+          {/* Rotating Gold & Crimson Orbital Rings */}
+          <circle
+            cx="100"
+            cy="100"
+            r="89"
+            stroke="url(#goldOrbitGrad)"
+            strokeWidth="2.5"
+            strokeDasharray="44 14 10 14"
+            className={animated ? 'orbit-cw' : ''}
+          />
+          <circle
+            cx="100"
+            cy="100"
+            r="81"
+            stroke="#D4AF37"
+            strokeOpacity="0.32"
+            strokeWidth="1.2"
+            strokeDasharray="6 8"
+            className={animated ? 'orbit-ccw' : ''}
+          />
+
+          {/* Left Wrist Circuit Traces (3 Traces + Circular Nodes) */}
+          <path
+            d="M58 84 L38 64 L26 64"
+            stroke="#FFFFFF"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={animated ? 'circuit-trace-anim' : ''}
+            style={animated ? { animationDelay: '0.1s' } : {}}
+          />
+          <circle
+            cx="24"
+            cy="64"
+            r="4.5"
+            fill="#F5D061"
+            className={animated ? 'node-pulse-gold' : ''}
+            style={animated ? { animationDelay: '0.2s' } : {}}
+          />
+
+          <path
+            d="M66 76 L48 52 L48 38"
+            stroke="#FFFFFF"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={animated ? 'circuit-trace-anim' : ''}
+            style={animated ? { animationDelay: '0.25s' } : {}}
+          />
+          <circle
+            cx="48"
+            cy="35"
+            r="4.5"
+            fill="#FFFFFF"
+            className={animated ? 'node-pulse-crimson' : ''}
+            style={animated ? { animationDelay: '0.45s' } : {}}
+          />
+
+          <path
+            d="M75 70 L66 53"
+            stroke="#FFFFFF"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+            className={animated ? 'circuit-trace-anim' : ''}
+            style={animated ? { animationDelay: '0.4s' } : {}}
+          />
+          <circle
+            cx="65"
+            cy="49"
+            r="4"
+            fill="#D4AF37"
+            className={animated ? 'node-pulse-gold' : ''}
+            style={animated ? { animationDelay: '0.6s' } : {}}
+          />
+
+          {/* Right Wrist Circuit Traces (3 Traces + Circular Nodes) */}
+          <path
+            d="M142 84 L162 64 L174 64"
+            stroke="#FFFFFF"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={animated ? 'circuit-trace-anim' : ''}
+            style={animated ? { animationDelay: '0.15s' } : {}}
+          />
+          <circle
+            cx="176"
+            cy="64"
+            r="4.5"
+            fill="#EF4444"
+            className={animated ? 'node-pulse-crimson' : ''}
+            style={animated ? { animationDelay: '0.3s' } : {}}
+          />
+
+          <path
+            d="M134 76 L152 52 L152 38"
+            stroke="#FFFFFF"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={animated ? 'circuit-trace-anim' : ''}
+            style={animated ? { animationDelay: '0.3s' } : {}}
+          />
+          <circle
+            cx="152"
+            cy="35"
+            r="4.5"
+            fill="#FFFFFF"
+            className={animated ? 'node-pulse-gold' : ''}
+            style={animated ? { animationDelay: '0.5s' } : {}}
+          />
+
+          <path
+            d="M125 70 L134 53"
+            stroke="#FFFFFF"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+            className={animated ? 'circuit-trace-anim' : ''}
+            style={animated ? { animationDelay: '0.45s' } : {}}
+          />
+          <circle
+            cx="135"
+            cy="49"
+            r="4"
+            fill="#D4AF37"
+            className={animated ? 'node-pulse-crimson' : ''}
+            style={animated ? { animationDelay: '0.7s' } : {}}
+          />
+
+          {/* Geometric Left & Right Cuffs */}
+          <rect
+            x="43"
+            y="88"
+            width="18"
+            height="34"
+            rx="4"
+            transform="rotate(-42 52 105)"
+            fill="#FFFFFF"
+          />
+          <rect
+            x="139"
+            y="88"
+            width="18"
+            height="34"
+            rx="4"
+            transform="rotate(42 148 105)"
+            fill="#FFFFFF"
+          />
+
+          {/* Stylized Geometric Interlocking Handshake */}
+          <path
+            d="M64 103 L86 84 C93 78 104 79 111 85 L136 105 L122 121 L106 108 L94 118 C89 122 82 121 78 117 L64 103 Z"
+            fill="#FFFFFF"
+          />
+          <path
+            d="M73 122 L92 138 C98 143 107 143 113 137 L129 123"
+            stroke="#D4AF37"
+            strokeWidth="5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Interlocking Clasp Fingers */}
+          <line x1="84" y1="127" x2="91" y2="120" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" />
+          <line x1="93" y1="133" x2="100" y2="126" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" />
+          <line x1="103" y1="135" x2="110" y2="128" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" />
+
+          {/* Sweeping Gold Scan Beam (Loading Screen Only) */}
+          {animated && (
+            <rect
+              x="28"
+              y="98"
+              width="144"
+              height="3.5"
+              rx="2"
+              fill="url(#scanGrad)"
+              className="scan-beam-anim"
+            />
+          )}
+        </svg>
+      );
+    }
+
+    /* =========================================================================
+     * 2. SCHEDULE & MON–SUN ROTATION DATA (06:00 AM – 10:00 PM WAT)
+     * ========================================================================= */
+    const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+    const DAILY_ROTATION = {
+      Monday: {
+        theme: 'WEEKLY ARCHITECTURE & SONIC SEEDING',
+        choreFocus: 'Strip & refresh bedding, clear studio desk cables, empty main bin',
+        researchFocus: 'Map weekly creative deliverables & study AI vocal phrasing prompts',
+        musicFocus: 'Seed 3 new Conscious Afrobeat / Slow Afro-Rap instrumental concepts',
+        designFocus: 'Build master cover art grid & typography hierarchy templates',
+        contentFocus: 'Batch-cut 2 vertical teaser clips & schedule Monday evening post'
+      },
+      Tuesday: {
+        theme: 'DEEP CRAFT & VISUAL-AUDIO PAIRING',
+        choreFocus: 'Vacuum studio rug, wipe monitors & MIDI/desk hardware, clear kitchen counters',
+        researchFocus: 'Analyze trending visualizers & lyric typography pacing in Afro-fusion',
+        musicFocus: 'Refine verse cadence, arrangement transitions & clean vocal entry (no spoken intro)',
+        designFocus: 'Craft single/EP cover art variations & run WCAG contrast checks',
+        contentFocus: 'Edit behind-the-scenes studio breakdown reel & draft hook captions'
+      },
+      Wednesday: {
+        theme: 'MID-WEEK PRODUCTION & ASSET REFINEMENT',
+        choreFocus: 'Quick laundry load, sanitize kitchen sink & prep meal containers',
+        researchFocus: 'Deep-dive tutorial on stem separation, spatial reverb & -14 LUFS loudness',
+        musicFocus: 'Balance low-end mono compatibility & export clean stems for top 2 tracks',
+        designFocus: 'Design 1080×1920 vertical motion canvas & social promo carousel',
+        contentFocus: 'Publish mid-week performance/visualizer snippet & engage comments'
+      },
+      Thursday: {
+        theme: 'SONIC COHESION & BRAND CONSISTENCY',
+        choreFocus: 'Dust shelves, organize cables/hard drives, sweep entryway & balcony',
+        researchFocus: 'Research distribution metadata, Audiomack/YouTube tags & audience retention',
+        musicFocus: 'Cross-reference track transitions for album/EP sonic cohesion',
+        designFocus: 'Audit brand color tokens (#050505 / #D4AF37) & export 3000×3000 masters',
+        contentFocus: 'Assemble audiogram promo visuals & queue Friday release assets'
+      },
+      Friday: {
+        theme: 'RELEASE PACKAGING & HIGH-IMPACT VISUALS',
+        choreFocus: 'Full bathroom & kitchen wipe-down, restock drinking water & essentials',
+        researchFocus: 'Study high-converting 2-second visual hooks & thumbnail contrast',
+        musicFocus: 'Final master loudness verification (-14 LUFS) & backup WAV/MP3 masters',
+        designFocus: 'Finalize release banner, YouTube thumbnail & streaming canvas assets',
+        contentFocus: 'Publish flagship Friday drop across YouTube, Audiomack, IG & X'
+      },
+      Saturday: {
+        theme: 'EXPERIMENTAL LAB & CREATIVE EXPLORATION',
+        choreFocus: 'Deep-clean living zone, wash Molly’s bowls/bedding, air out apartment',
+        researchFocus: 'Explore experimental AI timbre blending & new graphic layout styles',
+        musicFocus: 'Freestyle vocal flow session & experimental rhythm/percussion sketches',
+        designFocus: 'Create bold poster art & experimental kinetic typography studies',
+        contentFocus: 'Share raw studio work-in-progress clip & community poll'
+      },
+      Sunday: {
+        theme: 'SYSTEM RESET, ARCHIVE & NEXT-WEEK PREP',
+        choreFocus: 'Full bachelor apartment reset, meal prep basics & stage Monday workout gear',
+        researchFocus: 'Review weekly analytics, archive research notes & pick next week’s tutorials',
+        musicFocus: 'Organize project folders, tag best AI seeds & curate reference playlist',
+        designFocus: 'Clean up Figma/Photoshop layers & archive exported deliverables',
+        contentFocus: 'Schedule Monday morning teaser & lock in Top 3 priorities for Monday'
+      }
+    };
+
+    function buildDailySchedule(dayName) {
+      const rot = DAILY_ROTATION[dayName] || DAILY_ROTATION.Tuesday;
+      return [
+        {
+          id: 'block-1',
+          start: '06:00',
+          end: '06:20',
+          durationLabel: '20m',
+          category: 'morning',
+          phase: 'Prayer',
+          role: 'Spiritual Grounding',
+          alarmLabel: '06:00 — Morning Prayer',
+          summary: 'Start the morning in quiet prayer, gratitude, and mental centering before checking messages or starting tasks.',
+          plugin: 'prayer',
+          subtasks: [
+            'Silent gratitude & morning prayer before touching phone notifications',
+            'Set core spiritual & creative intention for the day'
+          ]
+        },
+        {
+          id: 'block-2',
+          start: '06:20',
+          end: '06:35',
+          durationLabel: '15m',
+          category: 'morning',
+          phase: 'Dog Walk',
+          role: 'Walk Molly',
+          alarmLabel: '06:20 — Walk Molly (15m)',
+          summary: 'Take Molly out for a brisk 15-minute morning walk, refresh her water bowl, and handle quick feeding/care on return.',
+          plugin: 'molly',
+          subtasks: [
+            'Brisk 15-minute outdoor walk with Molly',
+            'Refill fresh water bowl, serve morning meal & wipe paws'
+          ]
+        },
+        {
+          id: 'block-3',
+          start: '06:35',
+          end: '07:15',
+          durationLabel: '40m',
+          category: 'morning',
+          phase: 'Morning Chores',
+          role: 'Home Reset',
+          alarmLabel: '06:35 — Chores & Cleanup',
+          summary: 'Tidy bedroom and living/work area, clear surfaces, take out trash or start a quick wash, and wipe down your desk.',
+          plugin: 'chores',
+          subtasks: [
+            rot.choreFocus,
+            'Wipe down workstation desk & clear clutter before training'
+          ]
+        },
+        {
+          id: 'block-4',
+          start: '07:15',
+          end: '08:00',
+          durationLabel: '45m',
+          category: 'morning',
+          phase: 'Physical Exercise',
+          role: 'Body Activation',
+          alarmLabel: '07:15 — Workout Time',
+          summary: 'Complete 200 Dumbbell Weight Lifts (4×50 sets) plus random 10–20 Push-ups and 10–20 Pull-ups, followed by a quick shower.',
+          plugin: 'workout',
+          subtasks: [
+            'Complete 200 Dumbbell Weight Lifts broken into 4 sets of 50 reps',
+            'Execute randomized Push-up (10–20) & Pull-up (10–20) sets + quick shower'
+          ]
+        },
+        {
+          id: 'block-5',
+          start: '08:00',
+          end: '08:45',
+          durationLabel: '45m',
+          category: 'morning',
+          phase: 'Meal & Reset',
+          role: 'Breakfast & Prep',
+          alarmLabel: '08:00 — Breakfast & Reset',
+          summary: 'Cook and eat a protein-rich breakfast away from work screens. Wash dishes right away so the kitchen stays reset.',
+          plugin: 'breakfast',
+          subtasks: [
+            'Prepare & eat protein-rich breakfast completely screen-free',
+            'Wash dishes immediately & refill water bottle for Work Block 1'
+          ]
+        },
+        {
+          id: 'block-6',
+          start: '08:45',
+          end: '11:45',
+          durationLabel: '3h',
+          category: 'work',
+          phase: 'Work Block 1',
+          role: 'Deep Research & Tutorial Section',
+          alarmLabel: '08:45 — Block 1: Research & Tutorials',
+          summary: 'Split morning peak focus into 90m deep concept/source research and 90m hands-on skill-building tutorials.',
+          plugin: 'research',
+          subtasks: [
+            `First 90m Deep Research: ${rot.researchFocus}`,
+            'Second 90m Tutorial Lab: Practice new audio, design, or editing workflow & log notes'
+          ]
+        },
+        {
+          id: 'block-7',
+          start: '11:45',
+          end: '12:45',
+          durationLabel: '1h',
+          category: 'break',
+          phase: 'Break 1',
+          role: 'Midday Unwind',
+          alarmLabel: '11:45 — Break 1 (1 Hour)',
+          summary: 'Step away from your desk completely. Stretch, hydrate, grab a light snack, or rest your eyes—no checking project files.',
+          plugin: 'break1',
+          subtasks: [
+            'Close all research tabs & step away from monitors for full eye rest',
+            'Hydrate, stretch spine/shoulders & stage audio session in final 5 mins'
+          ]
+        },
+        {
+          id: 'block-8',
+          start: '12:45',
+          end: '15:45',
+          durationLabel: '3h',
+          category: 'work',
+          phase: 'Work Block 2',
+          role: 'Visual Music Artist',
+          alarmLabel: '12:45 — Block 2: Music Art',
+          summary: 'AI-assisted music production, slow-flow vocal phrasing, arrangement cohesion, -14 LUFS mastering, and visual pairing.',
+          plugin: 'music',
+          subtasks: [
+            rot.musicFocus,
+            'Verify clean vocal/instrumental entry (zero spoken intro) & -14 LUFS loudness'
+          ]
+        },
+        {
+          id: 'block-9',
+          start: '15:45',
+          end: '16:45',
+          durationLabel: '1h',
+          category: 'break',
+          phase: 'Break 2',
+          role: 'Main Meal & Reset',
+          alarmLabel: '15:45 — Break 2 (1 Hour)',
+          summary: 'Prepare and eat your main afternoon meal, rest ears from studio monitors, and clean up kitchen items.',
+          plugin: 'break2',
+          subtasks: [
+            'Cook & enjoy main afternoon meal away from studio speakers',
+            'Reset kitchen sink & open Graphic Design workspace in final 5 mins'
+          ]
+        },
+        {
+          id: 'block-10',
+          start: '16:45',
+          end: '19:15',
+          durationLabel: '2h 30m',
+          category: 'work',
+          phase: 'Work Block 3',
+          role: 'Graphic Designer',
+          alarmLabel: '16:45 — Block 3: Design',
+          summary: 'Focused visual design sprint for cover art, layouts, typography hierarchy, WCAG contrast checks, and clean exports.',
+          plugin: 'design',
+          subtasks: [
+            rot.designFocus,
+            'Run WCAG contrast check & export high-res PNG/JPG masters'
+          ]
+        },
+        {
+          id: 'block-11',
+          start: '19:15',
+          end: '20:15',
+          durationLabel: '1h',
+          category: 'break',
+          phase: 'Break 3',
+          role: 'Evening Decompression',
+          alarmLabel: '19:15 — Break 3 (1 Hour)',
+          summary: 'Full 1-hour decompression from screens and creative decisions—walk Molly briefly, eat light, and reset your mind.',
+          plugin: 'break3',
+          subtasks: [
+            'Quick evening walk/check-in with Molly & light evening snack',
+            'Screen-free decompression before final Content Creator sprint'
+          ]
+        },
+        {
+          id: 'block-12',
+          start: '20:15',
+          end: '22:00',
+          durationLabel: '1h 45m',
+          category: 'work',
+          phase: 'Work Block 4',
+          role: 'Content Creator',
+          alarmLabel: '20:15 — Block 4: Content',
+          summary: 'Trim short/vertical clips, assemble promo visuals, schedule multi-platform posts, and lock tomorrow’s Top 3 priorities.',
+          plugin: 'content',
+          subtasks: [
+            rot.contentFocus,
+            'Verify 9:16 safe-zone captions & lock Tomorrow’s Top 3 Priorities'
+          ]
+        },
+        {
+          id: 'block-13',
+          start: '22:00',
+          end: '06:00',
+          durationLabel: '8h',
+          category: 'sleep',
+          phase: 'Sleep & Recovery',
+          role: 'Wind-Down & Rest',
+          alarmLabel: '22:00 — Hard Stop & Sleep',
+          summary: 'Shut down work apps at 22:00 sharp, set phone to Do Not Disturb, dim lights, and protect 8 full hours of sleep.',
+          plugin: 'sleep',
+          subtasks: [
+            'Hard stop all work apps at 22:00 & stage Molly’s leash + workout gear',
+            'Enable Do Not Disturb & lights out for 8h recovery before 06:00 Prayer'
+          ]
+        }
+      ];
+    }
+
+    const RESEARCH_PILLARS = {
+      music: {
+        label: 'AI Visual Music Artist',
+        researchPrompt: 'Analyze vocal cadence, Afro-soul chord progressions & AI prompt conditioning tags that eliminate spoken intros.',
+        tutorialDrill: '90m Drill: Build 2 cohesive 8-bar stem transitions & test dynamic EQ / -14 LUFS limiter chains.'
+      },
+      design: {
+        label: 'Graphic Designer',
+        researchPrompt: 'Study editorial Swiss grid typography, album cover minimalism & tactile gold/obsidian contrast ratios.',
+        tutorialDrill: '90m Drill: Recreate a high-contrast 3000×3000 cover layout with custom lighting & grain texture.'
+      },
+      content: {
+        label: 'Content Creator',
+        researchPrompt: 'Audit top-performing 15–30s music visualizer hooks, retention curves & cross-platform caption pacing.',
+        tutorialDrill: '90m Drill: Build a reusable 9:16 kinetic lyric template with safe-zone guides.'
+      },
+      researcher: {
+        label: 'Deep Researcher',
+        researchPrompt: 'Synthesize cultural storytelling, sonic history & audience psychology notes into structured Notion/Markdown briefs.',
+        tutorialDrill: '90m Drill: Practice rapid literature synthesis & build a reusable 5-point concept outline.'
+      }
+    };
+
+    /* =========================================================================
+     * 3. TIME, AUDIO SYNTHESIZER, WCAG & CALENDAR/ALARM SYNC HELPERS
+     * ========================================================================= */
+    function parseMinutes(hhmm) {
+      const [h, m] = hhmm.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function formatMMSS(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const mins = String(Math.floor(s / 60)).padStart(2, '0');
+      const secs = String(s % 60).padStart(2, '0');
+      return `${mins}:${secs}`;
+    }
+
+    function playStudioChime(type = 'gold') {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const notes = type === 'crimson' ? [523.25, 659.25, 783.99, 1046.5] : [440, 554.37, 659.25, 880];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.11 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.11);
+          osc.stop(now + idx * 0.11 + 0.6);
+        });
+      } catch (e) {
+        // Ignore audio context autoplay restrictions
+      }
+    }
+
+    function hexToLuminance(hex) {
+      const clean = hex.replace('#', '');
+      if (clean.length !== 6) return 0;
+      const rgb = [0, 2, 4].map((i) => {
+        const val = parseInt(clean.slice(i, i + 2), 16) / 255;
+        return val <= 0.03928 ? val / 12.92 : Math.pow((val + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+    }
+
+    function computeContrastRatio(hex1, hex2) {
+      const l1 = hexToLuminance(hex1);
+      const l2 = hexToLuminance(hex2);
+      const lighter = Math.max(l1, l2);
+      const darker = Math.min(l1, l2);
+      return ((lighter + 0.05) / (darker + 0.05)).toFixed(2);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function buildICSFileContent(schedule) {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const dateStamp = `${yyyy}${mm}${dd}`;
+
+      const events = schedule.map((b) => {
+        const [sh, sm] = b.start.split(':');
+        const [eh, em] = b.end.split(':');
+        let endDateStamp = dateStamp;
+        if (parseMinutes(b.end) < parseMinutes(b.start)) {
+          const tomorrow = new Date(now);
+          tomorrow.setDate(tomorrow.getDate() + 1);
+          endDateStamp = `${tomorrow.getFullYear()}${String(tomorrow.getMonth() + 1).padStart(2, '0')}${String(tomorrow.getDate()).padStart(2, '0')}`;
+        }
+        return [
+          'BEGIN:VEVENT',
+          `UID:oriental-${b.id}-${dateStamp}@orientalrouter.app`,
+          `DTSTAMP:${dateStamp}T050000Z`,
+          `DTSTART;TZID=Africa/Lagos:${dateStamp}T${sh}${sm}00`,
+          `DTEND;TZID=Africa/Lagos:${endDateStamp}T${eh}${em}00`,
+          'RRULE:FREQ=DAILY',
+          `SUMMARY:${b.alarmLabel} (${b.role})`,
+          `DESCRIPTION:${b.summary.replace(/\n/g, ' ')}`,
+          'BEGIN:VALARM',
+          'TRIGGER:PT0M',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:START NOW: ${b.alarmLabel}`,
+          'END:VALARM',
+          'BEGIN:VALARM',
+          'TRIGGER:-PT5M',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:5-MIN WARNING: ${b.alarmLabel}`,
+          'END:VALARM',
+          'END:VEVENT'
+        ].join('\r\n');
+      });
+
+      return [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Oriental Executive Command Router//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'X-WR-CALNAME:Oriental Daily Command Router',
+        'X-WR-TIMEZONE:Africa/Lagos',
+        ...events,
+        'END:VCALENDAR'
+      ].join('\r\n');
+    }
+
+    function buildGoogleCalendarURL(block) {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const dateStr = `${yyyy}${mm}${dd}`;
+      const [sh, sm] = block.start.split(':');
+      const [eh, em] = block.end.split(':');
+      let endDateStr = dateStr;
+      if (parseMinutes(block.end) < parseMinutes(block.start)) {
+        const tmr = new Date(now);
+        tmr.setDate(tmr.getDate() + 1);
+        endDateStr = `${tmr.getFullYear()}${String(tmr.getMonth() + 1).padStart(2, '0')}${String(tmr.getDate()).padStart(2, '0')}`;
+      }
+      const dates = `${dateStr}T${sh}${sm}00/${endDateStr}T${eh}${em}00`;
+      const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: `${block.alarmLabel} — ${block.role}`,
+        dates,
+        details: `${block.summary}\n\nTasks:\n- ${block.subtasks.join('\n- ')}`,
+        recur: 'RRULE:FREQ=DAILY',
+        ctz: 'Africa/Lagos'
+      });
+      return `https://calendar.google.com/calendar/render?${params.toString()}`;
+    }
+
+    /* =========================================================================
+     * 4. PNG ICON GENERATOR & PWA SERVICE WORKER INITIALIZER
+     * ========================================================================= */
+    function renderCircuitEmblemPNG(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const s = size / 200;
+
+      ctx.fillStyle = '#050505';
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.strokeStyle = '#D4AF37';
+      ctx.lineWidth = 4 * s;
+      ctx.beginPath();
+      ctx.arc(100 * s, 100 * s, 88 * s, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 5.5 * s;
+
+      const traces = [
+        [[58, 84], [38, 64], [26, 64]],
+        [[66, 76], [48, 52], [48, 38]],
+        [[75, 70], [66, 53]],
+        [[142, 84], [162, 64], [174, 64]],
+        [[134, 76], [152, 52], [152, 38]],
+        [[125, 70], [134, 53]]
+      ];
+      traces.forEach((pts) => {
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0] * s, pts[0][1] * s);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0] * s, pts[i][1] * s);
+        ctx.stroke();
+        const last = pts[pts.length - 1];
+        ctx.beginPath();
+        ctx.arc(last[0] * s, last[1] * s, 4.5 * s, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.save();
+      ctx.translate(52 * s, 105 * s);
+      ctx.rotate((-42 * Math.PI) / 180);
+      ctx.fillRect(-9 * s, -17 * s, 18 * s, 34 * s);
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(148 * s, 105 * s);
+      ctx.rotate((42 * Math.PI) / 180);
+      ctx.fillRect(-9 * s, -17 * s, 18 * s, 34 * s);
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.arc(100 * s, 104 * s, 26 * s, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#050505';
+      ctx.font = `900 ${24 * s}px Montserrat, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('OR', 100 * s, 106 * s);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    const SW_SOURCE = `const CACHE_NAME = 'oriental-router-v2';
+const ASSETS = ['./', './index.html'];
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).catch(() => {}));
+  self.skipWaiting();
+});
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))));
+  self.clients.claim();
+});
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(caches.match(e.request).then((c) => c || fetch(e.request).catch(() => c)));
+});`;
+
+    /* =========================================================================
+     * 5. REUSABLE COUNTDOWN TIMER HOOK
+     * ========================================================================= */
+    function useCountdown(initialSeconds, onComplete) {
+      const [secondsLeft, setSecondsLeft] = useState(initialSeconds);
+      const [running, setRunning] = useState(false);
+      const onCompleteRef = useRef(onComplete);
+      onCompleteRef.current = onComplete;
+
+      useEffect(() => {
+        if (!running) return;
+        const id = setInterval(() => {
+          setSecondsLeft((prev) => {
+            if (prev <= 1) {
+              setRunning(false);
+              if (onCompleteRef.current) onCompleteRef.current();
+              return 0;
+            }
+            return prev - 1;
+          });
+        }, 1000);
+        return () => clearInterval(id);
+      }, [running]);
+
+      const toggle = () => setRunning((r) => !r);
+      const reset = (newSec = initialSeconds) => {
+        setRunning(false);
+        setSecondsLeft(newSec);
+      };
+
+      return { secondsLeft, running, toggle, reset, setSecondsLeft };
+    }
+
+    /* =========================================================================
+     * 6. INTERACTIVE BLOCK PLUG-IN COMPONENTS
+     * ========================================================================= */
+    function PrayerPlugin({ state, updateState, soundEnabled }) {
+      const timer = useCountdown(20 * 60, () => {
+        if (soundEnabled) playStudioChime('gold');
+      });
+
+      return (
+        <div className="mt-4 p-4 rounded-xl bg-obsidian border border-zinc-800/90 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-gold font-bold">
+              SACRED FOCUS TIMER &amp; INTENTION VAULT
+            </span>
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-xs font-bold text-white bg-charcoal px-2.5 py-1 rounded-md border border-zinc-800 tabular-nums">
+                {formatMMSS(timer.secondsLeft)}
+              </span>
+              <button
+                type="button"
+                onClick={timer.toggle}
+                className="px-2.5 py-1 rounded-md bg-gold hover:bg-gold-light text-obsidian font-mono text-[11px] font-bold transition"
+              >
+                {timer.running ? 'Pause' : 'Start 20m'}
+              </button>
+              <button
+                type="button"
+                onClick={() => timer.reset(20 * 60)}
+                className="px-2 py-1 rounded-md bg-charcoal hover:bg-zinc-800 text-zinc-400 font-mono text-[11px] transition"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+          <textarea
+            rows={2}
+            value={state.prayerNote}
+            onChange={(e) => updateState({ prayerNote: e.target.value })}
+            placeholder="Write today's gratitude list, prayer focus & non-negotiable spiritual anchor..."
+            className="w-full bg-carbon border border-zinc-800 focus:border-gold rounded-lg px-3 py-2 text-xs text-white placeholder-zinc-500 outline-none"
+          />
+        </div>
+      );
+    }
+
+    function MollyPlugin({ state, updateState, soundEnabled }) {
+      const timer = useCountdown(15 * 60, () => {
+        if (soundEnabled) playStudioChime('gold');
+      });
+      const elapsedSec = 15 * 60 - timer.secondsLeft;
+      const estSteps = Math.round((elapsedSec / 60) * 112);
+
+      const toggles = [
+        { key: 'mollyLeash', label: 'Leash & Bags Ready' },
+        { key: 'mollyWater', label: 'Fresh Water Refilled' },
+        { key: 'mollyFed', label: 'Morning Meal Served' },
+        { key: 'mollyPaws', label: 'Paw Wipe Complete' }
+      ];
+
+      return (
+        <div className="mt-4 p-4 rounded-xl bg-obsidian border border-zinc-800/90 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-wider text-gold font-bold block">
+                MOLLY 15-MIN WALK &amp; CARE TELEMETRY
+              </span>
+              <span className="font-mono text-[11px] text-zinc-400">
+                Est. Brisk Pace: ~{estSteps.toLocaleString()} steps • ~{(estSteps * 0.00075).toFixed(2)} km
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-xs font-bold text-white bg-charcoal px-2.5 py-1 rounded-md border border-zinc-800 tabular-nums">
+                {formatMMSS(timer.secondsLeft)}
+              </span>
+              <button
+                type="button"
+                onClick={timer.toggle}
+                className="px-2.5 py-1 rounded-md bg-gold hover:bg-gold-light text-obsidian font-mono text-[11px] font-bold transition"
+              >
+                {timer.running ? 'Pause' : 'Walk Timer'}
+              </button>
+              <button
+                type="button"
+                onClick={() => timer.reset(15 * 60)}
+                className="px-2 py-1 rounded-md bg-charcoal hover:bg-zinc-800 text-zinc-400 font-mono text-[11px] transition"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {toggles.map((item) => {
+              const active = !!state[item.key];
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={() => updateState({ [item.key]: !active })}
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-mono border transition ${
+                    active
+                      ? 'bg-gold/20 border-gold text-gold-light font-semibold'
+                      : 'bg-charcoal border-zinc-800 text-zinc-400 hover:border-zinc-700'
+                  }`}
+                >
+                  {active ? `✓ ${item.label}` : `+ ${item.label}`}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    function ChoresPlugin({ state, updateState, soundEnabled }) {
+      const timer = useCountdown(40 * 60, () => {
+        if (soundEnabled) playStudioChime('gold');
+      });
+
+      const items = [
+        { key: 'choreBed', label: 'Bed & Living Zone' },
+        { key: 'choreDesk', label: 'Desk & Cable Wipe' },
+        { key: 'choreKitchen', label: 'Kitchen Sink Clear' },
+        { key: 'choreTrash', label: 'Trash & Laundry Check' }
+      ];
+
+      return (
+        <div className="mt-4 p-4 rounded-xl bg-obsidian border border-zinc-800/90 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-gold font-bold">
+              40-MIN SPEED-CLEAN SPRINT TRACKER
+            </span>
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-xs font-bold text-white bg-charcoal px-2.5 py-1 rounded-md border border-zinc-800 tabular-nums">
+                {formatMMSS(timer.secondsLeft)}
+              </span>
+              <button
+                type="button"
+                onClick={timer.toggle}
+                className="px-2.5 py-1 rounded-md bg-gold hover:bg-gold-light text-obsidian font-mono text-[11px] font-bold transition"
+              >
+                {timer.running ? 'Pause' : 'Start 40m'}
+              </button>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {items.map((it) => {
+              const active = !!state[it.key];
+              return (
+                <button
+                  key={it.key}
+                  type="button"
+                  onClick={() => updateState({ [it.key]: !active })}
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-mono border transition ${
+                    active
+                      ? 'bg-gold/20 border-gold text-gold-light font-semibold'
+                      : 'bg-charcoal border-zinc-800 text-zinc-400 hover:border-zinc-700'
+                  }`}
+                >
+                  {active ? `✓ ${it.label}` : `+ ${it.label}`}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    function WorkoutPlugin({ state, updateState, soundEnabled, showToast }) {
+      const w = state.workout;
+      const workoutTimer = useCountdown(45 * 60, () => {
+        if (soundEnabled) playStudioChime('crimson');
+      });
+      const restTimer = useCountdown(60, () => {
+        if (soundEnabled) playStudioChime('gold');
+        showToast('Rest interval complete — next set!');
+      });
+
+      const completedSets = w.sets.filter(Boolean).length;
+      const totalLifts = completedSets * 50;
+
+      const toggleSet = (idx) => {
+        const nextSets = [...w.sets];
+        nextSets[idx] = !nextSets[idx];
+        updateState({ workout: { ...w, sets: nextSets } });
+        if (nextSets[idx] && soundEnabled) playStudioChime('gold');
+      };
+
+      const rollRandomTarget = (field) => {
+        const rand = Math.floor(Math.random() * 11) + 10; // 10..20 inclusive
+        const doneField = field === 'pushupTarget' ? 'pushupsDone' : 'pullupsDone';
+        updateState({
+          workout: {
+            ...w,
+            [field]: rand,
+            [doneField]: false
+          }
+        });
+        if (soundEnabled) playStudioChime('crimson');
+        showToast(`Rolled ${rand} ${field === 'pushupTarget' ? 'Push-ups' : 'Pull-ups'}!`);
+      };
+
+      return (
+        <div className="mt-4 p-4 rounded-xl bg-obsidian border border-crimson/40 space-y-4">
+          {/* Header & Timers */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-800">
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-wider text-crimson-glow font-bold flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-crimson live-crimson-beacon"></span>
+                CUSTOM STRENGTH &amp; RANDOM REP ENGINE
+              </span>
+              <p className="text-[11px] text-zinc-400 mt-0.5">
+                Form Cue: Exhale on exertion • Neutral spine • Full scapular control
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="font-mono text-xs font-bold text-white bg-charcoal px-2.5 py-1 rounded-md border border-zinc-800 tabular-nums">
+                45m: {formatMMSS(workoutTimer.secondsLeft)}
+              </span>
+              <button
+                type="button"
+                onClick={workoutTimer.toggle}
+                className="px-2.5 py-1 rounded-md bg-crimson hover:bg-crimson-glow text-white font-mono text-[11px] font-bold transition"
+              >
+                {workoutTimer.running ? 'Pause' : 'Start'}
+              </button>
+              <span className="font-mono text-xs font-bold text-gold-light bg-charcoal px-2.5 py-1 rounded-md border border-zinc-800 tabular-nums">
+                Rest: {formatMMSS(restTimer.secondsLeft)}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  restTimer.reset(60);
+                  restTimer.toggle();
+                }}
+                className="px-2 py-1 rounded-md bg-gold/20 border border-gold/50 text-gold-light font-mono text-[11px] font-bold"
+              >
+                60s
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  restTimer.reset(90);
+                  restTimer.toggle();
+                }}
+                className="px-2 py-1 rounded-md bg-gold/20 border border-gold/50 text-gold-light font-mono text-[11px] font-bold"
+              >
+                90s
+              </button>
+            </div>
+          </div>
+
+          {/* 200 Dumbbell Weight Lifts (4 x 50) */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between text-xs font-mono">
+              <span className="text-white font-bold">DUMBBELL WEIGHT LIFTS (4 × 50)</span>
+              <span className="text-gold-light font-bold">{totalLifts} / 200 Lifts</span>
+            </div>
+            <div className="w-full h-2 rounded-full bg-charcoal overflow-hidden border border-zinc-800">
+              <div
+                className="h-full bg-gradient-to-r from-crimson via-gold to-gold-light transition-all duration-300"
+                style={{ width: `${(totalLifts / 200) * 100}%` }}
+              />
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+              {w.sets.map((done, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => toggleSet(idx)}
+                  className={`p-2.5 rounded-xl border font-mono text-xs font-bold transition flex flex-col items-center justify-center gap-0.5 ${
+                    done
+                      ? 'bg-gold text-obsidian border-gold shadow-sm'
+                      : 'bg-charcoal border-zinc-800 text-zinc-200 hover:border-gold/60'
+                  }`}
+                >
+                  <span>SET {idx + 1}</span>
+                  <span className="text-[11px]">{done ? '✓ 50 DONE' : '50 LIFTS'}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Random Push-ups & Pull-ups (10 - 20) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {/* Push-ups */}
+            <div className="p-3 rounded-xl bg-carbon border border-zinc-800 flex items-center justify-between gap-2">
+              <div>
+                <span className="font-mono text-[10px] text-zinc-400 block">RANDOM PUSH-UPS (10–20)</span>
+                <span className="font-display font-black text-xl text-white">
+                  {w.pushupTarget} <span className="text-xs font-mono text-gold">REPS</span>
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => rollRandomTarget('pushupTarget')}
+                  className="px-2.5 py-1.5 rounded-lg bg-crimson hover:bg-crimson-glow text-white font-mono text-[11px] font-bold transition"
+                >
+                  🎲 Roll
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateState({ workout: { ...w, pushupsDone: !w.pushupsDone } })
+                  }
+                  className={`px-2.5 py-1.5 rounded-lg font-mono text-[11px] font-bold border transition ${
+                    w.pushupsDone
+                      ? 'bg-gold text-obsidian border-gold'
+                      : 'bg-charcoal text-zinc-300 border-zinc-700'
+                  }`}
+                >
+                  {w.pushupsDone ? '✓ Done' : 'Mark'}
+                </button>
+              </div>
+            </div>
+
+            {/* Pull-ups */}
+            <div className="p-3 rounded-xl bg-carbon border border-zinc-800 flex items-center justify-between gap-2">
+              <div>
+                <span className="font-mono text-[10px] text-zinc-400 block">RANDOM PULL-UPS (10–20)</span>
+                <span className="font-display font-black text-xl text-white">
+                  {w.pullupTarget} <span className="text-xs font-mono text-gold">REPS</span>
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => rollRandomTarget('pullupTarget')}
+                  className="px-2.5 py-1.5 rounded-lg bg-crimson hover:bg-crimson-glow text-white font-mono text-[11px] font-bold transition"
+                >
+                  🎲 Roll
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateState({ workout: { ...w, pullupsDone: !w.pullupsDone } })
+                  }
+                  className={`px-2.5 py-1.5 rounded-lg font-mono text-[11px] font-bold border transition ${
+                    w.pullupsDone
+                      ? 'bg-gold text-obsidian border-gold'
+                      : 'bg-charcoal text-zinc-300 border-zinc-700'
+                  }`}
+                >
+                  {w.pullupsDone ? '✓ Done' : 'Mark'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function BreakfastPlugin({ state, updateState, soundEnabled }) {
+      const timer = useCountdown(45 * 60, () => {
+        if (soundEnabled) playStudioChime('gold');
+      });
+      const glasses = state.hydrationGlasses || 0;
+
+      return (
+        <div className="mt-4 p-4 rounded-xl bg-obsidian border border-zinc-800/90 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-gold font-bold">
+              SCREEN-FREE FUEL &amp; HYDRATION TRACKER
+            </span>
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-xs font-bold text-white bg-charcoal px-2.5 py-1 rounded-md border border-zinc-800 tabular-nums">
+                {formatMMSS(timer.secondsLeft)}
+              </span>
+              <button
+                type="button"
+                onClick={timer.toggle}
+                className="px-2.5 py-1 rounded-md bg-gold hover:bg-gold-light text-obsidian font-mono text-[11px] font-bold transition"
+              >
+                {timer.running ? 'Pause' : 'Start 45m'}
+              </button>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-xs text-zinc-300">
+                Hydration: <strong className="text-gold-light">{glasses} / 8</strong> ({glasses * 250}ml)
+              </span>
+              <button
+                type="button"
+                onClick={() => updateState({ hydrationGlasses: Math.min(8, glasses + 1) })}
+                className="px-2.5 py-1 rounded-lg bg-gold/20 border border-gold/60 text-gold-light font-mono text-xs font-bold hover:bg-gold/30 transition"
+              >
+                +250ml
+              </button>
+              {glasses > 0 && (
+                <button
+                  type="button"
+                  onClick={() => updateState({ hydrationGlasses: 0 })}
+                  className="px-2 py-1 rounded-lg bg-charcoal text-zinc-400 font-mono text-[11px]"
+                >
+                  Reset
+                </button>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => updateState({ kitchenClean: !state.kitchenClean })}
+              className={`px-2.5 py-1 rounded-lg text-xs font-mono border transition ${
+                state.kitchenClean
+                  ? 'bg-gold/20 border-gold text-gold-light font-semibold'
+                  : 'bg-charcoal border-zinc-800 text-zinc-400'
+              }`}
+            >
+              {state.kitchenClean ? '✓ Kitchen Zero-Clutter' : '+ Kitchen Zero-Clutter'}
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    function ResearchPlugin({ state, updateState, soundEnabled }) {
+      const r = state.research;
+      const [mode, setMode] = useState('research'); // 'research' (90m) | 'tutorial' (90m)
+      const timer = useCountdown(90 * 60, () => {
+        if (soundEnabled) playStudioChime('crimson');
+      });
+
+      const switchHalf = (nextMode) => {
+        setMode(nextMode);
+        timer.reset(90 * 60);
+      };
+
+      const activePillar = RESEARCH_PILLARS[r.pillar] || RESEARCH_PILLARS.music;
+
+      return (
+        <div className="mt-4 p-4 rounded-xl bg-obsidian border border-zinc-800/90 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-gold font-bold">
+              90M / 90M GUIDED RESEARCH &amp; TUTORIAL ENGINE
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => switchHalf('research')}
+                className={`px-2 py-1 rounded-md font-mono text-[11px] font-bold transition ${
+                  mode === 'research' ? 'bg-gold text-obsidian' : 'bg-charcoal text-zinc-400'
+                }`}
+              >
+                90m Research
+              </button>
+              <button
+                type="button"
+                onClick={() => switchHalf('tutorial')}
+                className={`px-2 py-1 rounded-md font-mono text-[11px] font-bold transition ${
+                  mode === 'tutorial' ? 'bg-crimson text-white' : 'bg-charcoal text-zinc-400'
+                }`}
+              >
+                90m Tutorial
+              </button>
+              <span className="font-mono text-xs font-bold text-white bg-charcoal px-2.5 py-1 rounded-md border border-zinc-800 tabular-nums">
+                {formatMMSS(timer.secondsLeft)}
+              </span>
+              <button
+                type="button"
+                onClick={timer.toggle}
+                className="px-2.5 py-1 rounded-md bg-gold hover:bg-gold-light text-obsidian font-mono text-[11px] font-bold"
+              >
+                {timer.running ? 'Pause' : 'Start'}
+              </button>
+            </div>
+          </div>
+
+          {/* 4-Pillar Career Selector */}
+          <div className="flex flex-wrap gap-1.5">
+            {Object.entries(RESEARCH_PILLARS).map(([key, info]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => updateState({ research: { ...r, pillar: key } })}
+                className={`px-2.5 py-1 rounded-lg font-mono text-[11px] border transition ${
+                  r.pillar === key
+                    ? 'bg-gold/20 border-gold text-gold-light font-bold'
+                    : 'bg-carbon border-zinc-800 text-zinc-400 hover:text-white'
+                }`}
+              >
+                {info.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+            <div className="p-2.5 rounded-lg bg-carbon border border-zinc-800">
+              <span className="font-mono text-[10px] text-gold uppercase font-bold block mb-1">
+                PHASE 1: DEEP RESEARCH DIRECTIVE
+              </span>
+              <p className="text-zinc-300 leading-relaxed">{activePillar.researchPrompt}</p>
+            </div>
+            <div className="p-2.5 rounded-lg bg-carbon border border-zinc-800">
+              <span className="font-mono text-[10px] text-crimson-glow uppercase font-bold block mb-1">
+                PHASE 2: HANDS-ON TUTORIAL DRILL
+              </span>
+              <p className="text-zinc-300 leading-relaxed">{activePillar.tutorialDrill}</p>
+            </div>
+          </div>
+
+          <textarea
+            rows={2}
+            value={r.notes}
+            onChange={(e) => updateState({ research: { ...r, notes: e.target.value } })}
+            placeholder="Synthesis & Key Takeaways Scratchpad (capture citations, technique shortcuts & ideas)..."
+            className="w-full bg-carbon border border-zinc-800 focus:border-gold rounded-lg px-3 py-2 text-xs text-white placeholder-zinc-500 outline-none"
+          />
+        </div>
+      );
+    }
+
+    function MusicStudioPlugin({ state, updateState, soundEnabled, showToast }) {
+      const m = state.music;
+      const tapTimesRef = useRef([]);
+
+      const handleTapTempo = () => {
+        const now = Date.now();
+        const taps = tapTimesRef.current.filter((t) => now - t < 2500);
+        taps.push(now);
+        tapTimesRef.current = taps;
+        if (taps.length >= 2) {
+          const intervals = [];
+          for (let i = 1; i < taps.length; i++) intervals.push(taps[i] - taps[i - 1]);
+          const avgMs = intervals.reduce((a, b) => a + b, 0) / intervals.length;
+          const bpm = Math.min(180, Math.max(60, Math.round(60000 / avgMs)));
+          updateState({ music: { ...m, bpm } });
+        }
+      };
+
+      const generatedPrompt = `${m.genre}, ${m.bpm} BPM, ${m.key}, warm analog sub-bass, crisp percussion, soulful harmonic texture, ${
+        m.noSpokenIntro ? 'immediate sung vocal entry, zero spoken intro, no talking,' : 'expressive vocal phrasing,'
+      } studio mastered -14 LUFS`;
+
+      const qcItems = [
+        { key: 'qcLufs', label: '-14 LUFS Streaming Target' },
+        { key: 'qcVocal', label: 'Vocal Clarity & Warmth' },
+        { key: 'qcMono', label: 'Low-End Mono Check' },
+        { key: 'qcVisual', label: 'Visual Loop Pairing' }
+      ];
+
+      return (
+        <div className="mt-4 p-4 rounded-xl bg-obsidian border border-gold/40 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-gold font-bold">
+              AI MUSIC STUDIO CONSOLE
+            </span>
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-xs font-bold text-gold-light bg-charcoal px-2.5 py-1 rounded-md border border-zinc-800 tabular-nums">
+                {m.bpm} BPM
+              </span>
+              <button
+                type="button"
+                onClick={handleTapTempo}
+                className="px-2.5 py-1 rounded-md bg-crimson hover:bg-crimson-glow text-white font-mono text-[11px] font-bold transition"
+              >
+                Tap Tempo
+              </button>
+            </div>
+          </div>
+
+          {/* Genre, Key & Vocal Conditioning Controls */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <select
+              value={m.genre}
+              onChange={(e) => updateState({ music: { ...m, genre: e.target.value } })}
+              className="p-2.5 rounded-lg bg-carbon border border-zinc-800 text-white font-semibold outline-none focus:border-gold"
+            >
+              <option value="Conscious Afrobeat / Slow Afro-Rap">Conscious Afrobeat / Slow Afro-Rap</option>
+              <option value="Retro-Soul / Afro-Fusion">Retro-Soul / Afro-Fusion</option>
+              <option value="Highlife-Infused Ambient Soul">Highlife-Infused Ambient Soul</option>
+              <option value="Cinematic Afro-Minimalist">Cinematic Afro-Minimalist</option>
+            </select>
+
+            <select
+              value={m.key}
+              onChange={(e) => updateState({ music: { ...m, key: e.target.value } })}
+              className="p-2.5 rounded-lg bg-carbon border border-zinc-800 text-white font-mono outline-none focus:border-gold"
+            >
+              {['F Minor', 'C Minor', 'A Minor', 'D Minor', 'G Major', 'Eb Major'].map((k) => (
+                <option key={k} value={k}>Key: {k}</option>
+              ))}
+            </select>
+
+            <button
+              type="button"
+              onClick={() => updateState({ music: { ...m, noSpokenIntro: !m.noSpokenIntro } })}
+              className={`p-2.5 rounded-lg border text-left font-mono text-[11px] transition ${
+                m.noSpokenIntro
+                  ? 'bg-gold/15 border-gold text-gold-light font-bold'
+                  : 'bg-carbon border-zinc-800 text-zinc-400'
+              }`}
+            >
+              {m.noSpokenIntro ? '✓ Sung Entry (No Spoken Intro)' : '+ Enforce Sung Entry'}
+            </button>
+          </div>
+
+          {/* AI Prompt Seed Box */}
+          <div className="p-2.5 rounded-lg bg-carbon border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <code className="font-mono text-[11px] text-zinc-300 leading-relaxed">{generatedPrompt}</code>
+            <button
+              type="button"
+              onClick={() => {
+                copyTextSafe(generatedPrompt);
+                if (soundEnabled) playStudioChime('gold');
+                showToast('AI Music Style Prompt copied!');
+              }}
+              className="shrink-0 px-2.5 py-1.5 rounded-lg bg-gold hover:bg-gold-light text-obsidian font-mono text-[11px] font-bold transition"
+            >
+              Copy Prompt
+            </button>
+          </div>
+
+          {/* Stem & Mastering QC Checklist */}
+          <div className="flex flex-wrap gap-1.5">
+            {qcItems.map((qc) => {
+              const active = !!m[qc.key];
+              return (
+                <button
+                  key={qc.key}
+                  type="button"
+                  onClick={() => updateState({ music: { ...m, [qc.key]: !active } })}
+                  className={`px-2.5 py-1 rounded-lg font-mono text-[11px] border transition ${
+                    active
+                      ? 'bg-gold/20 border-gold text-gold-light font-semibold'
+                      : 'bg-charcoal border-zinc-800 text-zinc-400'
+                  }`}
+                >
+                  {active ? `✓ ${qc.label}` : `+ ${qc.label}`}
+                </button>
+              );
+            })}
+          </div>
+
+          <textarea
+            rows={2}
+            value={m.lyrics}
+            onChange={(e) => updateState({ music: { ...m, lyrics: e.target.value } })}
+            placeholder="Structure & Lyric Scratchpad: [Intro] -> [Verse 1] -> [Hook] -> [Verse 2] -> [Outro]..."
+            className="w-full bg-carbon border border-zinc-800 focus:border-gold rounded-lg px-3 py-2 text-xs text-white placeholder-zinc-500 outline-none"
+          />
+        </div>
+      );
+    }
+
+    function DesignPlugin({ state, updateState }) {
+      const d = state.design;
+      const ratio = computeContrastRatio(d.bgHex, d.fgHex);
+      const passAA = parseFloat(ratio) >= 4.5;
+      const passAAA = parseFloat(ratio) >= 7.0;
+
+      const specs = [
+        { key: 'specCover', label: '3000×3000 Cover Art' },
+        { key: 'specStory', label: '1080×1920 Reel Canvas' },
+        { key: 'specRealism', label: 'Unretouched Realism & Typography Check' }
+      ];
+
+      return (
+        <div className="mt-4 p-4 rounded-xl bg-obsidian border border-zinc-800/90 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-gold font-bold">
+              DESIGN &amp; WCAG 2.1 CONTRAST LAB
+            </span>
+            <div className="flex items-center gap-1.5 font-mono text-[11px]">
+              <span className="px-2 py-0.5 rounded bg-charcoal border border-zinc-700 text-white font-bold">
+                {ratio}:1
+              </span>
+              <span className={`px-2 py-0.5 rounded font-bold ${passAA ? 'bg-gold text-obsidian' : 'bg-crimson text-white'}`}>
+                AA {passAA ? 'PASS' : 'FAIL'}
+              </span>
+              <span className={`px-2 py-0.5 rounded font-bold ${passAAA ? 'bg-gold-light text-obsidian' : 'bg-charcoal text-zinc-400'}`}>
+                AAA {passAAA ? 'PASS' : 'LOW'}
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+            <div className="flex items-center gap-2 p-2.5 rounded-lg bg-carbon border border-zinc-800">
+              <input
+                type="color"
+                value={d.bgHex}
+                onChange={(e) => updateState({ design: { ...d, bgHex: e.target.value } })}
+                className="w-8 h-8 rounded cursor-pointer bg-transparent border-0"
+              />
+              <div className="font-mono text-xs">
+                <span className="text-zinc-400 text-[10px] block">CANVAS BG</span>
+                <span className="text-white uppercase">{d.bgHex}</span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 p-2.5 rounded-lg bg-carbon border border-zinc-800">
+              <input
+                type="color"
+                value={d.fgHex}
+                onChange={(e) => updateState({ design: { ...d, fgHex: e.target.value } })}
+                className="w-8 h-8 rounded cursor-pointer bg-transparent border-0"
+              />
+              <div className="font-mono text-xs">
+                <span className="text-zinc-400 text-[10px] block">TYPE / INK</span>
+                <span className="text-white uppercase">{d.fgHex}</span>
+              </div>
+            </div>
+
+            {/* Live Cover-Art Typography Preview Card */}
+            <div
+              className="p-3 rounded-lg border border-zinc-700 flex flex-col justify-between min-h-[62px]"
+              style={{ backgroundColor: d.bgHex, color: d.fgHex }}
+            >
+              <span className="font-mono text-[9px] uppercase tracking-widest opacity-80">ORIENTAL // MASTER</span>
+              <span className="font-display font-black text-sm tracking-tight">SONIC ARCHITECTURE</span>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {specs.map((sp) => {
+              const active = !!d[sp.key];
+              return (
+                <button
+                  key={sp.key}
+                  type="button"
+                  onClick={() => updateState({ design: { ...d, [sp.key]: !active } })}
+                  className={`px-2.5 py-1 rounded-lg font-mono text-[11px] border transition ${
+                    active
+                      ? 'bg-gold/20 border-gold text-gold-light font-semibold'
+                      : 'bg-charcoal border-zinc-800 text-zinc-400'
+                  }`}
+                >
+                  {active ? `✓ ${sp.label}` : `+ ${sp.label}`}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    function ContentPlugin({ state, updateState }) {
+      const c = state.content;
+      const checks = [
+        { key: 'hook2s', label: 'Hook in First 2s' },
+        { key: 'safeMargin', label: '9:16 Safe-Zone Margins' },
+        { key: 'audioSync', label: 'Audio Sync & CTA Pinned' }
+      ];
+      const platforms = ['YouTube', 'Audiomack', 'IG / TikTok', 'X (Twitter)'];
+
+      const togglePlatform = (plat) => {
+        const list = c.platforms || [];
+        const next = list.includes(plat) ? list.filter((p) => p !== plat) : [...list, plat];
+        updateState({ content: { ...c, platforms: next } });
+      };
+
+      const updateTop3 = (idx, val) => {
+        const next = [...(c.top3 || ['', '', ''])];
+        next[idx] = val;
+        updateState({ content: { ...c, top3: next } });
+      };
+
+      return (
+        <div className="mt-4 p-4 rounded-xl bg-obsidian border border-zinc-800/90 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-gold font-bold">
+              9:16 PUBLISH PIPELINE &amp; TOMORROW’S TOP 3 LOCKER
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {checks.map((chk) => {
+              const active = !!c[chk.key];
+              return (
+                <button
+                  key={chk.key}
+                  type="button"
+                  onClick={() => updateState({ content: { ...c, [chk.key]: !active } })}
+                  className={`px-2.5 py-1 rounded-lg font-mono text-[11px] border transition ${
+                    active
+                      ? 'bg-gold/20 border-gold text-gold-light font-semibold'
+                      : 'bg-charcoal border-zinc-800 text-zinc-400'
+                  }`}
+                >
+                  {active ? `✓ ${chk.label}` : `+ ${chk.label}`}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="font-mono text-[10px] text-zinc-400 mr-1">CHANNELS:</span>
+            {platforms.map((plat) => {
+              const active = (c.platforms || []).includes(plat);
+              return (
+                <button
+                  key={plat}
+                  type="button"
+                  onClick={() => togglePlatform(plat)}
+                  className={`px-2.5 py-1 rounded-md font-mono text-[11px] border transition ${
+                    active
+                      ? 'bg-crimson text-white border-crimson font-bold'
+                      : 'bg-carbon border-zinc-800 text-zinc-400'
+                  }`}
+                >
+                  {active ? `✓ ${plat}` : plat}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="space-y-1.5 pt-1">
+            <span className="font-mono text-[10px] text-gold uppercase font-bold block">
+              LOCK TOMORROW’S TOP 3 NON-NEGOTIABLE PRIORITIES
+            </span>
+            {[0, 1, 2].map((i) => (
+              <input
+                key={i}
+                type="text"
+                value={(c.top3 && c.top3[i]) || ''}
+                onChange={(e) => updateTop3(i, e.target.value)}
+                placeholder={`Priority #${i + 1} for tomorrow morning...`}
+                className="w-full bg-carbon border border-zinc-800 focus:border-gold rounded-lg px-3 py-1.5 text-xs text-white placeholder-zinc-500 outline-none"
+              />
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    function BreakOrSleepPlugin({ type, state, updateState, soundEnabled }) {
+      const duration = type === 'sleep' ? 0 : 60 * 60;
+      const timer = useCountdown(duration, () => {
+        if (soundEnabled) playStudioChime('crimson');
+      });
+
+      const itemsByType = {
+        break1: [
+          { key: 'b1Eyes', label: '20-20-20 Eye-Strain Reset' },
+          { key: 'b1Desk', label: 'Desk Cleared & Audio Staged' }
+        ],
+        break2: [
+          { key: 'b2Ears', label: 'Studio Monitor Ear Rest' },
+          { key: 'b2Kitchen', label: 'Kitchen Reset & Design Opened' }
+        ],
+        break3: [
+          { key: 'b3Molly', label: 'Quick Evening Molly Walk' },
+          { key: 'b3Light', label: 'Light Evening Snack' }
+        ],
+        sleep: [
+          { key: 'slLeash', label: 'Molly Leash & Bags at Door' },
+          { key: 'slGear', label: 'Dumbbells & Workout Gear Staged' },
+          { key: 'slDnd', label: 'Phone on Do Not Disturb (22:00)' }
+        ]
+      };
+
+      const items = itemsByType[type] || [];
+
+      return (
+        <div className="mt-4 p-3.5 rounded-xl bg-obsidian border border-zinc-800/90 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-1.5">
+            {items.map((it) => {
+              const active = !!state[it.key];
+              return (
+                <button
+                  key={it.key}
+                  type="button"
+                  onClick={() => updateState({ [it.key]: !active })}
+                  className={`px-2.5 py-1 rounded-lg font-mono text-[11px] border transition ${
+                    active
+                      ? 'bg-gold/20 border-gold text-gold-light font-semibold'
+                      : 'bg-charcoal border-zinc-800 text-zinc-400'
+                  }`}
+                >
+                  {active ? `✓ ${it.label}` : `+ ${it.label}`}
+                </button>
+              );
+            })}
+          </div>
+
+          {type !== 'sleep' && (
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-xs font-bold text-white bg-charcoal px-2.5 py-1 rounded-md border border-zinc-800 tabular-nums">
+                {formatMMSS(timer.secondsLeft)}
+              </span>
+              <button
+                type="button"
+                onClick={timer.toggle}
+                className="px-2.5 py-1 rounded-md bg-gold hover:bg-gold-light text-obsidian font-mono text-[11px] font-bold transition"
+              >
+                {timer.running ? 'Pause' : '1h Break Timer'}
+              </button>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    /* =========================================================================
+     * 7. ANIMATED LOGO LOADING SCREEN (~3.4s HANDS-FREE AUTO-TRANSITION)
+     * ========================================================================= */
+    function AnimatedSplashOverlay({ visible, onFinish }) {
+      const [progress, setProgress] = useState(0);
+      const [fading, setFading] = useState(false);
+
+      useEffect(() => {
+        if (!visible) return;
+        setProgress(0);
+        setFading(false);
+
+        const start = Date.now();
+        const totalDuration = 3200;
+        const interval = setInterval(() => {
+          const elapsed = Date.now() - start;
+          const pct = Math.min(100, Math.round((elapsed / totalDuration) * 100));
+          setProgress(pct);
+          if (pct >= 100) {
+            clearInterval(interval);
+            setFading(true);
+            setTimeout(() => onFinish(), 380);
+          }
+        }, 40);
+
+        return () => clearInterval(interval);
+      }, [visible, onFinish]);
+
+      if (!visible) return null;
+
+      let statusStage = 'SYNCING WAT CLOCK...';
+      if (progress >= 28 && progress < 60) statusStage = 'LOADING 6:00 AM – 10:00 PM ROUTINE...';
+      else if (progress >= 60 && progress < 90) statusStage = 'ARMING ANDROID & IOS ALARM BRIDGE...';
+      else if (progress >= 90) statusStage = 'READY // ENTERING COMMAND COCKPIT';
+
+      return (
+        <div
+          className={`fixed inset-0 z-50 bg-obsidian flex flex-col items-center justify-center p-6 transition-opacity duration-500 ${
+            fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
+          }`}
+        >
+          {/* Ambient Gold & Crimson Radial Glow */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full bg-gold/10 blur-3xl" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[220px] h-[220px] rounded-full bg-crimson/15 blur-2xl" />
+          </div>
+
+          <div className="relative z-10 flex flex-col items-center max-w-md w-full text-center">
+            <CircuitHandshakeEmblem size={156} animated={true} />
+
+            <div className="mt-6 space-y-1.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-charcoal border border-gold/40 font-mono text-[10px] tracking-widest text-gold-light uppercase">
+                <span className="w-1.5 h-1.5 rounded-full bg-crimson live-crimson-beacon"></span>
+                ORIENTAL // EXECUTIVE COMMAND ROUTER
+              </div>
+              <h1 className="font-display font-black text-2xl sm:text-3xl tracking-tight text-white uppercase">
+                PRECISION DAILY <span className="text-gold">ROUTING</span>
+              </h1>
+              <p className="font-mono text-xs text-zinc-400">
+                Visual Music Artist • Graphic Designer • Content Creator • Researcher
+              </p>
+            </div>
+
+            {/* Live Telemetry Progress Bar */}
+            <div className="w-full mt-7 space-y-2">
+              <div className="flex items-center justify-between font-mono text-[11px]">
+                <span className="text-gold-light font-semibold">{statusStage}</span>
+                <span className="text-white font-bold tabular-nums">{progress}%</span>
+              </div>
+              <div className="w-full h-2 rounded-full bg-charcoal border border-zinc-800 overflow-hidden">
+                <div
+                  className="h-full bg-gradient-to-r from-crimson via-gold to-gold-light transition-all duration-75"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={onFinish}
+              className="mt-6 px-3.5 py-1.5 rounded-full bg-charcoal/80 hover:bg-zinc-800 border border-zinc-800 font-mono text-[11px] text-zinc-400 hover:text-white transition"
+            >
+              Skip Intro →
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    /* =========================================================================
+     * 8. MAIN APPLICATION COMPONENT
+     * ========================================================================= */
+    function App() {
+      const todayDate = useMemo(() => new Date(), []);
+      const todayKey = useMemo(() => todayDate.toISOString().slice(0, 10), [todayDate]);
+      const todayWeekday = WEEKDAYS[todayDate.getDay()];
+
+      const [selectedDay, setSelectedDay] = useState(todayWeekday);
+      const [splashVisible, setSplashVisible] = useState(true);
+      const [nowClock, setNowClock] = useState(() => new Date());
+      const [soundEnabled, setSoundEnabled] = useState(true);
+      const [liveAlertsArmed, setLiveAlertsArmed] = useState(false);
+      const [toastMsg, setToastMsg] = useState('');
+      const [syncModalOpen, setSyncModalOpen] = useState(false);
+      const [pwaModalOpen, setPwaModalOpen] = useState(false);
+      const [deferredPrompt, setDeferredPrompt] = useState(null);
+      const [installedDone, setInstalledDone] = useState(false);
+      const [showJumpTop, setShowJumpTop] = useState(false);
+      const [resetConfirm, setResetConfirm] = useState(false);
+
+      const lastAlertKeyRef = useRef('');
+
+      const defaultAppState = useMemo(
+        () => ({
+          checkedBlocks: {},
+          checkedSubtasks: {},
+          prayerNote: '',
+          mollyLeash: false,
+          mollyWater: false,
+          mollyFed: false,
+          mollyPaws: false,
+          choreBed: false,
+          choreDesk: false,
+          choreKitchen: false,
+          choreTrash: false,
+          hydrationGlasses: 0,
+          kitchenClean: false,
+          workout: {
+            sets: [false, false, false, false],
+            pushupTarget: 15,
+            pullupTarget: 12,
+            pushupsDone: false,
+            pullupsDone: false
+          },
+          research: {
+            pillar: 'music',
+            notes: ''
+          },
+          music: {
+            genre: 'Conscious Afrobeat / Slow Afro-Rap',
+            bpm: 94,
+            key: 'F Minor',
+            noSpokenIntro: true,
+            qcLufs: false,
+            qcVocal: false,
+            qcMono: false,
+            qcVisual: false,
+            lyrics: ''
+          },
+          design: {
+            bgHex: '#050505',
+            fgHex: '#D4AF37',
+            specCover: false,
+            specStory: false,
+            specRealism: false
+          },
+          content: {
+            hook2s: false,
+            safeMargin: false,
+            audioSync: false,
+            platforms: [],
+            top3: ['', '', '']
+          }
+        }),
+        []
+      );
+
+      const [appState, setAppState] = useState(() => {
+        try {
+          const raw = localStorage.getItem(`oriental_router_${todayKey}`);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              ...defaultAppState,
+              ...parsed,
+              workout: { ...defaultAppState.workout, ...(parsed.workout || {}) },
+              research: { ...defaultAppState.research, ...(parsed.research || {}) },
+              music: { ...defaultAppState.music, ...(parsed.music || {}) },
+              design: { ...defaultAppState.design, ...(parsed.design || {}) },
+              content: { ...defaultAppState.content, ...(parsed.content || {}) }
+            };
+          }
+        } catch (e) {}
+        return defaultAppState;
+      });
+
+      const updateAppState = useCallback(
+        (patch) => {
+          setAppState((prev) => {
+            const next = { ...prev, ...patch };
+            try {
+              localStorage.setItem(`oriental_router_${todayKey}`, JSON.stringify(next));
+            } catch (e) {}
+            return next;
+          });
+        },
+        [todayKey]
+      );
+
+      const showToast = useCallback((msg) => {
+        setToastMsg(msg);
+      }, []);
+
+      useEffect(() => {
+        if (!toastMsg) return;
+        const id = setTimeout(() => setToastMsg(''), 3200);
+        return () => clearTimeout(id);
+      }, [toastMsg]);
+
+      const schedule = useMemo(() => buildDailySchedule(selectedDay), [selectedDay]);
+      const dayRotation = DAILY_ROTATION[selectedDay] || DAILY_ROTATION.Tuesday;
+
+      /* Live Clock + Transition Alert Watcher */
+      useEffect(() => {
+        const id = setInterval(() => {
+          const current = new Date();
+          setNowClock(current);
+
+          if (liveAlertsArmed) {
+            const nowMins = current.getHours() * 60 + current.getMinutes();
+            const sec = current.getSeconds();
+            if (sec === 0) {
+              schedule.forEach((b) => {
+                const startM = parseMinutes(b.start);
+                if (nowMins === startM && lastAlertKeyRef.current !== `start-${b.id}-${nowMins}`) {
+                  lastAlertKeyRef.current = `start-${b.id}-${nowMins}`;
+                  if (soundEnabled) playStudioChime('crimson');
+                  showToast(`ALARM: ${b.alarmLabel}`);
+                  if ('Notification' in window && Notification.permission === 'granted') {
+                    new Notification(`ORIENTAL ROUTER // ${b.alarmLabel}`, { body: b.summary });
+                  }
+                } else if (nowMins === startM - 5 && lastAlertKeyRef.current !== `warn-${b.id}-${nowMins}`) {
+                  lastAlertKeyRef.current = `warn-${b.id}-${nowMins}`;
+                  if (soundEnabled) playStudioChime('gold');
+                  showToast(`5-MIN WARNING: ${b.alarmLabel}`);
+                }
+              });
+            }
+          }
+        }, 1000);
+        return () => clearInterval(id);
+      }, [liveAlertsArmed, schedule, soundEnabled, showToast]);
+
+      /* Active Block Detection */
+      const activeInfo = useMemo(() => {
+        const curMins = nowClock.getHours() * 60 + nowClock.getMinutes();
+        const curSecs = nowClock.getSeconds();
+
+        let activeBlock = schedule[schedule.length - 1];
+        let nextBlock = schedule[0];
+
+        for (let i = 0; i < schedule.length; i++) {
+          const b = schedule[i];
+          const s = parseMinutes(b.start);
+          const e = parseMinutes(b.end);
+          if (e > s) {
+            if (curMins >= s && curMins < e) {
+              activeBlock = b;
+              nextBlock = schedule[(i + 1) % schedule.length];
+              break;
+            }
+          } else {
+            // Overnight sleep block (22:00 - 06:00)
+            if (curMins >= s || curMins < e) {
+              activeBlock = b;
+              nextBlock = schedule[(i + 1) % schedule.length];
+              break;
+            }
+          }
+        }
+
+        const s = parseMinutes(activeBlock.start);
+        const e = parseMinutes(activeBlock.end);
+        const totalDurMins = e > s ? e - s : 24 * 60 - s + e;
+        const elapsedMins = curMins >= s ? curMins - s : 24 * 60 - s + curMins;
+        const remainingSecs = Math.max(0, totalDurMins * 60 - (elapsedMins * 60 + curSecs));
+        const pct = Math.min(100, Math.max(0, Math.round(((elapsedMins * 60 + curSecs) / (totalDurMins * 60)) * 100)));
+
+        return { activeBlock, nextBlock, remainingSecs, pct };
+      }, [nowClock, schedule]);
+
+      /* PWA Manifest, Icon & Service Worker Setup */
+      useEffect(() => {
+        try {
+          const icon192 = renderCircuitEmblemPNG(192);
+          const icon512 = renderCircuitEmblemPNG(512);
+          const appleLink = document.getElementById('dynamic-apple-icon');
+          const favLink = document.getElementById('dynamic-favicon');
+          if (appleLink) appleLink.href = icon192;
+          if (favLink) favLink.href = icon192;
+
+          const manifestObj = {
+            name: 'ORIENTAL // EXECUTIVE COMMAND ROUTER',
+            short_name: 'Oriental Router',
+            description: '06:00 AM to 10:00 PM Daily Task & Alarm Router for Oriental',
+            start_url: './',
+            scope: './',
+            display: 'standalone',
+            orientation: 'portrait-primary',
+            background_color: '#050505',
+            theme_color: '#050505',
+            icons: [
+              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+          const blob = new Blob([JSON.stringify(manifestObj, null, 2)], { type: 'application/manifest+json' });
+          const manifestLink = document.getElementById('dynamic-manifest');
+          if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
+
+          if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+            const swBlob = new Blob([SW_SOURCE], { type: 'application/javascript' });
+            navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+          }
+        } catch (e) {}
+
+        const onBeforeInstall = (e) => {
+          e.preventDefault();
+          setDeferredPrompt(e);
+        };
+        const onAppInstalled = () => {
+          setDeferredPrompt(null);
+          setInstalledDone(true);
+          showToast('Oriental Router installed as standalone app!');
+        };
+
+        window.addEventListener('beforeinstallprompt', onBeforeInstall);
+        window.addEventListener('appinstalled', onAppInstalled);
+        return () => {
+          window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+          window.removeEventListener('appinstalled', onAppInstalled);
+        };
+      }, [showToast]);
+
+      /* Scroll Reveal Observer & Jump-to-Top Visibility */
+      useEffect(() => {
+        const onScroll = () => setShowJumpTop(window.scrollY > 360);
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+
+        const nodes = document.querySelectorAll('.reveal-section');
+        nodes.forEach((el) => observer.observe(el));
+
+        return () => {
+          window.removeEventListener('scroll', onScroll);
+          observer.disconnect();
+        };
+      }, [selectedDay, splashVisible]);
+
+      /* Completion Telemetry */
+      const stats = useMemo(() => {
+        const totalBlocks = schedule.length;
+        let doneBlocks = 0;
+        let totalSub = 0;
+        let doneSub = 0;
+
+        schedule.forEach((b) => {
+          if (appState.checkedBlocks[b.id]) doneBlocks++;
+          b.subtasks.forEach((_, idx) => {
+            totalSub++;
+            if (appState.checkedSubtasks[`${b.id}-${idx}`]) doneSub++;
+          });
+        });
+
+        const total = totalBlocks + totalSub;
+        const done = doneBlocks + doneSub;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        const workDurations = { 'block-6': 3.0, 'block-8': 3.0, 'block-10': 2.5, 'block-12': 1.75 };
+        let workHours = 0;
+        Object.entries(workDurations).forEach(([id, h]) => {
+          if (appState.checkedBlocks[id]) workHours += h;
+        });
+
+        return { totalBlocks, doneBlocks, totalSub, doneSub, pct, workHours };
+      }, [schedule, appState.checkedBlocks, appState.checkedSubtasks]);
+
+      const toggleBlock = (block) => {
+        const nextVal = !appState.checkedBlocks[block.id];
+        const nextBlocks = { ...appState.checkedBlocks, [block.id]: nextVal };
+        const nextSub = { ...appState.checkedSubtasks };
+        block.subtasks.forEach((_, idx) => {
+          nextSub[`${block.id}-${idx}`] = nextVal;
+        });
+        updateAppState({ checkedBlocks: nextBlocks, checkedSubtasks: nextSub });
+        if (nextVal && soundEnabled) playStudioChime('gold');
+      };
+
+      const toggleSubtask = (block, idx) => {
+        const key = `${block.id}-${idx}`;
+        const nextSub = { ...appState.checkedSubtasks, [key]: !appState.checkedSubtasks[key] };
+        const allDone = block.subtasks.every((_, i) => !!nextSub[`${block.id}-${i}`]);
+        const nextBlocks = { ...appState.checkedBlocks, [block.id]: allDone };
+        updateAppState({ checkedBlocks: nextBlocks, checkedSubtasks: nextSub });
+        if (nextSub[key] && soundEnabled) playStudioChime('gold');
+      };
+
+      const handleArmAlerts = async () => {
+        const next = !liveAlertsArmed;
+        if (next && 'Notification' in window && Notification.permission === 'default') {
+          try {
+            await Notification.requestPermission();
+          } catch (e) {}
+        }
+        setLiveAlertsArmed(next);
+        if (next) {
+          playStudioChime('crimson');
+          showToast('Live Transition Alerts Armed!');
+        } else {
+          showToast('Live Transition Alerts Paused');
+        }
+      };
+
+      const handleInstallClick = async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const choice = await deferredPrompt.userChoice;
+          if (choice.outcome === 'accepted') setDeferredPrompt(null);
+        } else {
+          setPwaModalOpen(true);
+        }
+      };
+
+      const handleCopyAllAlarms = () => {
+        const lines = schedule.map((b) => `${b.start} – ${b.end} | ${b.alarmLabel} (${b.role})`);
+        copyTextSafe(`ORIENTAL DAILY ALARM SCHEDULE (${selectedDay.toUpperCase()}):\n\n${lines.join('\n')}`);
+        if (soundEnabled) playStudioChime('gold');
+        showToast('All 13 daily alarms copied to clipboard!');
+      };
+
+      const handleExportMarkdown = () => {
+        const md = [
+          `# ORIENTAL // EXECUTIVE DAILY LOG — ${selectedDay} (${todayKey})`,
+          `- **Completion Score:** ${stats.pct}% (${stats.doneBlocks}/${stats.totalBlocks} blocks)`,
+          `- **Deep Work Logged:** ${stats.workHours.toFixed(2)}h / 10.25h`,
+          `- **Workout:** ${appState.workout.sets.filter(Boolean).length * 50}/200 Dumbbell Lifts | Push-ups: ${appState.workout.pushupTarget} | Pull-ups: ${appState.workout.pullupTarget}`,
+          `- **Prayer Intention:** ${appState.prayerNote || '—'}`,
+          `- **Research Notes:** ${appState.research.notes || '—'}`,
+          `- **AI Music Prompt / Lyrics:** ${appState.music.lyrics || '—'}`,
+          `- **Tomorrow's Top 3:** ${(appState.content.top3 || []).filter(Boolean).join(' | ') || '—'}`,
+          '',
+          '## Schedule Checklist',
+          ...schedule.map((b) => `- [${appState.checkedBlocks[b.id] ? 'x' : ' '}] **${b.start}–${b.end}** ${b.alarmLabel} — ${b.role}`)
+        ].join('\n');
+        downloadFile(`Oriental_Daily_Log_${todayKey}.md`, md, 'text/markdown');
+        showToast('Exported Markdown Daily Log!');
+      };
+
+      const handleResetDay = () => {
+        if (!resetConfirm) {
+          setResetConfirm(true);
+          setTimeout(() => setResetConfirm(false), 3000);
+          return;
+        }
+        setResetConfirm(false);
+        setAppState(defaultAppState);
+        try {
+          localStorage.removeItem(`oriental_router_${todayKey}`);
+        } catch (e) {}
+        showToast('Daily checklist & plugins reset');
+      };
+
+      const clockStr = nowClock.toTimeString().slice(0, 8);
+      const ringCircumference = 2 * Math.PI * 34;
+      const ringOffset = ringCircumference - (stats.pct / 100) * ringCircumference;
+
+      const googleAssistantVoiceScript = schedule
+        .slice(0, 12)
+        .map((b) => `"Hey Google, set a daily alarm for ${b.start} labeled ${b.alarmLabel.replace(/^[0-9:]+\s*—\s*/, '')}"`)
+        .join('\n');
+
+      return (
+        <div className="min-h-screen flex flex-col">
+          {/* Hands-Free Animated Logo Loading Screen */}
+          <AnimatedSplashOverlay visible={splashVisible} onFinish={() => setSplashVisible(false)} />
+
+          {/* =================================================================
+           * STICKY TOP NAVIGATION BAR
+           * ================================================================= */}
+          <header className="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-zinc-800/90">
+            <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+              {/* Brand Emblem & Title */}
+              <a href="#top-overview" className="flex items-center gap-2.5 min-w-0">
+                <CircuitHandshakeEmblem size={40} animated={false} />
+                <div className="min-w-0">
+                  <div className="font-display font-black text-xs sm:text-sm tracking-wider text-white truncate">
+                    ORIENTAL <span className="text-gold">//</span> ROUTER
+                  </div>
+                  <div className="font-mono text-[10px] text-zinc-400 truncate">
+                    EXECUTIVE COMMAND • WAT
+                  </div>
+                </div>
+              </a>
+
+              {/* Desktop Section Links */}
+              <nav className="hidden lg:flex items-center gap-1 font-mono text-xs text-zinc-300">
+                <a href="#top-overview" className="px-2.5 py-1.5 rounded-lg hover:bg-charcoal hover:text-gold transition">Overview</a>
+                <a href="#sync-hub" className="px-2.5 py-1.5 rounded-lg hover:bg-charcoal hover:text-gold transition">iOS/Android Sync</a>
+                <a href="#card-block-4" className="px-2.5 py-1.5 rounded-lg hover:bg-charcoal hover:text-gold transition">4×50 Lifts</a>
+                <a href="#card-block-8" className="px-2.5 py-1.5 rounded-lg hover:bg-charcoal hover:text-gold transition">AI Music</a>
+                <a href="#card-block-12" className="px-2.5 py-1.5 rounded-lg hover:bg-charcoal hover:text-gold transition">Content</a>
+              </nav>
+
+              {/* Right Action Controls */}
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                {/* Live Clock */}
+                <div className="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-carbon border border-zinc-800 font-mono text-xs">
+                  <span className="w-2 h-2 rounded-full bg-crimson live-crimson-beacon"></span>
+                  <span className="font-bold text-white tabular-nums">{clockStr}</span>
+                </div>
+
+                {/* Android & iOS Sync Hub Trigger */}
+                <button
+                  type="button"
+                  onClick={() => setSyncModalOpen(true)}
+                  className="px-2.5 py-2 rounded-xl bg-carbon hover:bg-charcoal border border-gold/50 text-gold-light font-mono text-[11px] font-bold transition"
+                >
+                  Sync Hub
+                </button>
+
+                {/* PWA Install Button */}
+                <button
+                  type="button"
+                  onClick={handleInstallClick}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-crimson hover:bg-crimson-glow text-white font-display font-bold text-[11px] tracking-wide transition shadow-sm"
+                >
+                  <svg className="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.4">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                  <span>{installedDone ? 'Installed ✓' : deferredPrompt ? 'Install Now' : 'Install App'}</span>
+                </button>
+
+                {/* Sound Toggle */}
+                <button
+                  type="button"
+                  onClick={() => setSoundEnabled((s) => !s)}
+                  title="Toggle Studio Transition Chimes"
+                  className="p-2 rounded-xl bg-carbon border border-zinc-800 hover:border-gold/50 text-zinc-200 transition"
+                >
+                  {soundEnabled ? (
+                    <svg className="w-4 h-4 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                  ) : (
+                    <svg className="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                    </svg>
+                  )}
+                </button>
+
+                {/* Replay Intro */}
+                <button
+                  type="button"
+                  onClick={() => setSplashVisible(true)}
+                  className="hidden md:inline-block px-2.5 py-2 rounded-xl bg-carbon border border-zinc-800 hover:border-gold/50 font-mono text-[11px] text-zinc-300 hover:text-gold transition"
+                >
+                  Intro
+                </button>
+              </div>
+            </div>
+          </header>
+
+          {/* =================================================================
+           * MAIN DASHBOARD CONTAINER
+           * ================================================================= */}
+          <main id="top-overview" className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-6">
+            {/* HERO TELEMETRY COCKPIT */}
+            <section className="reveal-section grid grid-cols-1 lg:grid-cols-12 gap-4">
+              {/* Left: Active Sprint Telemetry */}
+              <div className="lg:col-span-7 p-5 sm:p-6 rounded-2xl bg-carbon border border-zinc-800 relative overflow-hidden">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-crimson/15 border border-crimson/40 font-mono text-[11px] text-crimson-glow font-bold">
+                    <span className="w-2 h-2 rounded-full bg-crimson live-crimson-beacon"></span>
+                    LIVE ACTIVE WINDOW • {activeInfo.activeBlock.start}–{activeInfo.activeBlock.end}
+                  </span>
+                  <span className="font-mono text-xs text-gold font-bold">
+                    T-MINUS {formatMMSS(activeInfo.remainingSecs)}
+                  </span>
+                </div>
+
+                <h1 className="mt-3 font-display font-black text-xl sm:text-2xl text-white tracking-tight uppercase">
+                  {activeInfo.activeBlock.phase}: <span className="text-gold">{activeInfo.activeBlock.role}</span>
+                </h1>
+                <p className="mt-1.5 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                  {activeInfo.activeBlock.summary}
+                </p>
+
+                {/* Live Block Progress Bar */}
+                <div className="mt-4 space-y-1.5">
+                  <div className="flex items-center justify-between font-mono text-[11px] text-zinc-400">
+                    <span>WINDOW ELAPSED: {activeInfo.pct}%</span>
+                    <span>UP NEXT: <strong className="text-white">{activeInfo.nextBlock.alarmLabel}</strong></span>
+                  </div>
+                  <div className="w-full h-2 rounded-full bg-obsidian border border-zinc-800 overflow-hidden">
+                    <div
+                      className="h-full bg-gradient-to-r from-crimson via-gold to-gold-light transition-all duration-500"
+                      style={{ width: `${activeInfo.pct}%` }}
+                    />
+                  </div>
+                </div>
+
+                {/* Live Transition Alerts Arming Bar */}
+                <div className="mt-4 pt-3 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={handleArmAlerts}
+                    className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold border transition flex items-center gap-2 ${
+                      liveAlertsArmed
+                        ? 'bg-crimson text-white border-crimson'
+                        : 'bg-obsidian text-zinc-200 border-zinc-700 hover:border-gold'
+                    }`}
+                  >
+                    <span className={`w-2 h-2 rounded-full ${liveAlertsArmed ? 'bg-white animate-ping' : 'bg-gold'}`}></span>
+                    {liveAlertsArmed ? 'Live Transition Alerts ARMED' : 'Arm Live Transition Alerts'}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playStudioChime('crimson');
+                      showToast(`Test Chime & Alert: ${activeInfo.activeBlock.alarmLabel}`);
+                    }}
+                    className="px-3 py-1.5 rounded-xl bg-charcoal hover:bg-zinc-800 border border-zinc-700 font-mono text-xs text-gold-light transition"
+                  >
+                    Test Chime &amp; Alert
+                  </button>
+                </div>
+              </div>
+
+              {/* Right: Radial Score & Daily Actions */}
+              <div className="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-carbon border border-zinc-800 flex flex-col justify-between">
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <span className="font-mono text-[11px] text-gold uppercase tracking-wider font-bold">
+                      DAILY EXECUTION TELEMETRY
+                    </span>
+                    <div className="mt-1 font-display font-black text-2xl sm:text-3xl text-white">
+                      {stats.pct}% <span className="text-xs font-mono font-normal text-zinc-400">COMPLETE</span>
+                    </div>
+                    <div className="mt-1 font-mono text-xs text-zinc-400">
+                      {stats.doneBlocks}/{stats.totalBlocks} blocks • {stats.doneSub}/{stats.totalSub} subtasks
+                    </div>
+                    <div className="mt-0.5 font-mono text-xs text-gold-light font-semibold">
+                      {stats.workHours.toFixed(2)}h / 10.25h deep work
+                    </div>
+                  </div>
+
+                  {/* SVG Circular Gauge */}
+                  <div className="relative w-20 h-20 shrink-0 flex items-center justify-center">
+                    <svg className="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                      <circle cx="40" cy="40" r="34" stroke="#18181B" strokeWidth="6" fill="none" />
+                      <circle
+                        cx="40"
+                        cy="40"
+                        r="34"
+                        stroke="#D4AF37"
+                        strokeWidth="6"
+                        strokeLinecap="round"
+                        fill="none"
+                        strokeDasharray={ringCircumference}
+                        strokeDashoffset={ringOffset}
+                        className="transition-all duration-500"
+                      />
+                    </svg>
+                    <span className="absolute font-mono text-xs font-bold text-white">{stats.pct}%</span>
+                  </div>
+                </div>
+
+                <div className="mt-4 pt-4 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyAllAlarms}
+                    className="px-3 py-1.5 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-display font-bold text-xs transition"
+                  >
+                    Copy All Alarms
+                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleExportMarkdown}
+                      className="px-2.5 py-1.5 rounded-xl bg-charcoal hover:bg-zinc-800 border border-zinc-700 font-mono text-[11px] text-zinc-200 transition"
+                    >
+                      Export .md
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleResetDay}
+                      className="px-2.5 py-1.5 rounded-xl bg-crimson/15 hover:bg-crimson/25 border border-crimson/40 font-mono text-[11px] text-crimson-glow transition"
+                    >
+                      {resetConfirm ? 'Confirm?' : 'Reset'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* ===============================================================
+             * ANDROID & IOS ALARM + CALENDAR SYNC COMMAND STRIP
+             * =============================================================== */}
+            <section id="sync-hub" className="reveal-section p-4 sm:p-5 rounded-2xl bg-carbon border border-gold/35 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 font-mono text-[11px] text-gold font-bold uppercase tracking-wider">
+                  <span>ANDROID &amp; IOS SEAMLESS ALARM + CALENDAR BRIDGE</span>
+                </div>
+                <p className="text-xs text-zinc-300">
+                  Export all 13 recurring daily alarms with 5-minute warnings directly into Apple Calendar (iOS), Google Calendar (Android), or Android Clock.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    downloadFile('Oriental_Daily_Alarms.ics', buildICSFileContent(schedule), 'text/calendar;charset=utf-8');
+                    if (soundEnabled) playStudioChime('gold');
+                    showToast('Downloaded Oriental_Daily_Alarms.ics!');
+                  }}
+                  className="px-3 py-2 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-display font-bold text-xs transition"
+                >
+                  Download .ics (iOS / Android)
+                </button>
+                <a
+                  href={buildGoogleCalendarURL(activeInfo.activeBlock)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-2 rounded-xl bg-charcoal hover:bg-zinc-800 border border-zinc-700 font-mono text-xs text-white transition"
+                >
+                  + Google Calendar
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setSyncModalOpen(true)}
+                  className="px-3 py-2 rounded-xl bg-crimson/20 hover:bg-crimson/30 border border-crimson/50 font-mono text-xs text-crimson-glow font-bold transition"
+                >
+                  Clock &amp; Shortcuts Guide
+                </button>
+              </div>
+            </section>
+
+            {/* ===============================================================
+             * MONDAY–SUNDAY MILD ROTATION SELECTOR
+             * =============================================================== */}
+            <section className="reveal-section p-4 rounded-2xl bg-carbon border border-zinc-800 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+                  DAILY ROTATION MATRIX: <strong className="text-gold-light">{dayRotation.theme}</strong>
+                </span>
+                <span className="font-mono text-[11px] text-zinc-400">
+                  Today: <strong className="text-white">{todayWeekday}</strong>
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {WEEKDAYS.map((day) => {
+                  const isSel = selectedDay === day;
+                  const isToday = todayWeekday === day;
+                  return (
+                    <button
+                      key={day}
+                      type="button"
+                      onClick={() => setSelectedDay(day)}
+                      className={`px-3 py-1.5 rounded-xl font-mono text-xs transition border ${
+                        isSel
+                          ? 'bg-gold text-obsidian border-gold font-bold'
+                          : 'bg-obsidian text-zinc-300 border-zinc-800 hover:border-gold/50'
+                      }`}
+                    >
+                      {day.slice(0, 3)} {isToday ? '•' : ''}
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* ===============================================================
+             * 13-BLOCK DAILY ROUTING TIMELINE CARDS
+             * =============================================================== */}
+            <section className="space-y-4">
+              {schedule.map((block) => {
+                const isActive = activeInfo.activeBlock.id === block.id;
+                const isDone = !!appState.checkedBlocks[block.id];
+
+                const badgeStyles = {
+                  morning: 'bg-gold/15 text-gold-light border-gold/40',
+                  work: 'bg-crimson/15 text-crimson-glow border-crimson/40',
+                  break: 'bg-zinc-800 text-zinc-300 border-zinc-700',
+                  sleep: 'bg-charcoal text-zinc-400 border-zinc-800'
+                };
+
+                return (
+                  <article
+                    key={block.id}
+                    id={`card-${block.id}`}
+                    className={`reveal-section rounded-2xl p-4 sm:p-5 border transition-all duration-300 ${
+                      isActive
+                        ? 'bg-carbon border-gold active-sprint-glow'
+                        : isDone
+                        ? 'bg-carbon/60 border-zinc-800/70 opacity-85'
+                        : 'bg-carbon border-zinc-800 hover:border-gold/45'
+                    }`}
+                  >
+                    {/* Card Top Row */}
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                      <div className="flex items-start gap-3">
+                        <button
+                          type="button"
+                          onClick={() => toggleBlock(block)}
+                          aria-label={`Mark ${block.phase} complete`}
+                          className={`mt-0.5 w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition ${
+                            isDone
+                              ? 'bg-gold border-gold text-obsidian font-bold'
+                              : 'bg-obsidian border-zinc-700 hover:border-gold'
+                          }`}
+                        >
+                          {isDone && (
+                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                          )}
+                        </button>
+
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono text-xs sm:text-sm font-bold text-white">
+                              {block.start} – {block.end}
+                            </span>
+                            <span className={`px-2 py-0.5 rounded-md border font-mono text-[10px] font-bold uppercase ${badgeStyles[block.category]}`}>
+                              {block.durationLabel} • {block.phase}
+                            </span>
+                            {isActive && (
+                              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-crimson text-white font-mono text-[10px] font-bold">
+                                <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                                ACTIVE NOW
+                              </span>
+                            )}
+                          </div>
+                          <h2 className={`mt-1 font-display font-extrabold text-base sm:text-lg ${isDone ? 'line-through text-zinc-400' : 'text-white'}`}>
+                            {block.role}
+                          </h2>
+                          <p className="mt-1 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                            {block.summary}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Alarm Label Badge + Quick Google Cal Sync */}
+                      <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (soundEnabled) playStudioChime(block.category === 'work' ? 'crimson' : 'gold');
+                            copyTextSafe(block.alarmLabel);
+                            showToast(`Copied alarm: ${block.alarmLabel}`);
+                          }}
+                          title="Click to test chime & copy alarm label"
+                          className="px-2.5 py-1 rounded-lg bg-obsidian border border-zinc-800 hover:border-gold font-mono text-[11px] text-gold-light transition"
+                        >
+                          ⏰ {block.alarmLabel}
+                        </button>
+                        <a
+                          href={buildGoogleCalendarURL(block)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-mono text-[10px] text-zinc-400 hover:text-gold transition"
+                        >
+                          + Sync Block to Cal ↗
+                        </a>
+                      </div>
+                    </div>
+
+                    {/* Subtasks Checklist */}
+                    <div className="mt-3.5 pl-0 sm:pl-9 space-y-2">
+                      {block.subtasks.map((sub, idx) => {
+                        const subChecked = !!appState.checkedSubtasks[`${block.id}-${idx}`];
+                        return (
+                          <label
+                            key={idx}
+                            onClick={() => toggleSubtask(block, idx)}
+                            className="flex items-start gap-2.5 cursor-pointer group select-none"
+                          >
+                            <span
+                              className={`mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0 transition ${
+                                subChecked
+                                  ? 'bg-gold border-gold text-obsidian'
+                                  : 'bg-obsidian border-zinc-700 group-hover:border-gold'
+                              }`}
+                            >
+                              {subChecked && (
+                                <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
+                                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                              )}
+                            </span>
+                            <span className={`text-xs leading-relaxed ${subChecked ? 'line-through text-zinc-500' : 'text-zinc-200'}`}>
+                              {sub}
+                            </span>
+                          </label>
+                        );
+                      })}
+
+                      {/* Contextual Interactive Block Plug-in */}
+                      {block.plugin === 'prayer' && (
+                        <PrayerPlugin state={appState} updateState={updateAppState} soundEnabled={soundEnabled} />
+                      )}
+                      {block.plugin === 'molly' && (
+                        <MollyPlugin state={appState} updateState={updateAppState} soundEnabled={soundEnabled} />
+                      )}
+                      {block.plugin === 'chores' && (
+                        <ChoresPlugin state={appState} updateState={updateAppState} soundEnabled={soundEnabled} />
+                      )}
+                      {block.plugin === 'workout' && (
+                        <WorkoutPlugin state={appState} updateState={updateAppState} soundEnabled={soundEnabled} showToast={showToast} />
+                      )}
+                      {block.plugin === 'breakfast' && (
+                        <BreakfastPlugin state={appState} updateState={updateAppState} soundEnabled={soundEnabled} />
+                      )}
+                      {block.plugin === 'research' && (
+                        <ResearchPlugin state={appState} updateState={updateAppState} soundEnabled={soundEnabled} />
+                      )}
+                      {block.plugin === 'music' && (
+                        <MusicStudioPlugin state={appState} updateState={updateAppState} soundEnabled={soundEnabled} showToast={showToast} />
+                      )}
+                      {block.plugin === 'design' && (
+                        <DesignPlugin state={appState} updateState={updateAppState} />
+                      )}
+                      {block.plugin === 'content' && (
+                        <ContentPlugin state={appState} updateState={updateAppState} />
+                      )}
+                      {(block.plugin === 'break1' || block.plugin === 'break2' || block.plugin === 'break3' || block.plugin === 'sleep') && (
+                        <BreakOrSleepPlugin type={block.plugin} state={appState} updateState={updateAppState} soundEnabled={soundEnabled} />
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </section>
+          </main>
+
+          {/* =================================================================
+           * FOOTER
+           * ================================================================= */}
+          <footer className="border-t border-zinc-900 bg-obsidian py-6 px-4 text-center font-mono text-xs text-zinc-500">
+            ORIENTAL // EXECUTIVE COMMAND ROUTER • 06:00 AM – 10:00 PM WAT • PWA READY
+          </footer>
+
+          {/* =================================================================
+           * FLOATING JUMP-TO-TOP BUTTON
+           * ================================================================= */}
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            aria-label="Jump to Top"
+            className={`fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-gold hover:bg-gold-light text-obsidian shadow-xl border border-gold-light flex items-center justify-center transition-all duration-300 ${
+              showJumpTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6 pointer-events-none'
+            }`}
+          >
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.6">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />
+            </svg>
+          </button>
+
+          {/* =================================================================
+           * TOAST NOTIFICATION BANNER
+           * ================================================================= */}
+          {toastMsg && (
+            <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-carbon border border-gold text-white font-mono text-xs shadow-2xl flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-crimson live-crimson-beacon"></span>
+              <span>{toastMsg}</span>
+            </div>
+          )}
+
+          {/* =================================================================
+           * ANDROID & IOS ALARM + CALENDAR SYNC HUB MODAL
+           * ================================================================= */}
+          {syncModalOpen && (
+            <div
+              onClick={(e) => e.target === e.currentTarget && setSyncModalOpen(false)}
+              className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+            >
+              <div className="bg-carbon border border-gold/50 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+                <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
+                  <h2 className="font-display font-black text-base sm:text-lg text-white uppercase">
+                    ANDROID &amp; IOS <span className="text-gold">ALARM + CALENDAR</span> SYNC HUB
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => setSyncModalOpen(false)}
+                    className="p-1.5 rounded-lg bg-charcoal text-zinc-400 hover:text-white"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <div className="space-y-3 text-xs text-zinc-300 leading-relaxed max-h-[70vh] overflow-y-auto pr-1">
+                  {/* 1. Universal .ics */}
+                  <div className="p-3.5 rounded-xl bg-obsidian border border-zinc-800 space-y-2">
+                    <div className="font-mono text-gold font-bold uppercase">
+                      1. Universal Recurring .ICS Calendar (iPhone, iPad, Android &amp; Mac)
+                    </div>
+                    <p>
+                      Downloads an RFC-5545 calendar file containing all 13 daily blocks (<code className="text-gold-light">RRULE:FREQ=DAILY</code>) with automatic <strong>0-minute start alerts</strong> and <strong>5-minute advance transition warnings</strong>.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        downloadFile('Oriental_Daily_Alarms.ics', buildICSFileContent(schedule), 'text/calendar;charset=utf-8');
+                        showToast('Downloaded Oriental_Daily_Alarms.ics');
+                      }}
+                      className="px-3 py-1.5 rounded-lg bg-gold hover:bg-gold-light text-obsidian font-mono font-bold transition"
+                    >
+                      Download Oriental_Daily_Alarms.ics
+                    </button>
+                  </div>
+
+                  {/* 2. Android Clock & Google Assistant Bulk Voice Script */}
+                  <div className="p-3.5 rounded-xl bg-obsidian border border-zinc-800 space-y-2">
+                    <div className="font-mono text-crimson-glow font-bold uppercase">
+                      2. Android Clock / Google Assistant &amp; Alarmy Export
+                    </div>
+                    <p>
+                      Use Google Assistant voice commands to create all daily alarms in seconds, or download the structured JSON schedule for automation apps (Tasker / MacroDroid):
+                    </p>
+                    <pre className="p-2.5 rounded-lg bg-carbon border border-zinc-800 font-mono text-[10px] text-zinc-300 overflow-x-auto">
+                      {googleAssistantVoiceScript}
+                    </pre>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          copyTextSafe(googleAssistantVoiceScript);
+                          showToast('Copied Google Assistant voice commands!');
+                        }}
+                        className="px-3 py-1.5 rounded-lg bg-crimson hover:bg-crimson-glow text-white font-mono font-bold transition"
+                      >
+                        Copy Voice Commands
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          downloadFile('Oriental_Android_Alarms.json', JSON.stringify(schedule, null, 2), 'application/json');
+                          showToast('Downloaded Oriental_Android_Alarms.json');
+                        }}
+                        className="px-3 py-1.5 rounded-lg bg-charcoal border border-zinc-700 text-white font-mono font-bold transition"
+                      >
+                        Download .JSON Pack
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* 3. iOS Clock & Apple Shortcuts Recipe */}
+                  <div className="p-3.5 rounded-xl bg-obsidian border border-zinc-800 space-y-1.5">
+                    <div className="font-mono text-gold font-bold uppercase">
+                      3. iOS Clock &amp; Apple Shortcuts Lock-Screen Automation
+                    </div>
+                    <p>
+                      On iPhone: Open <strong>Oriental_Daily_Alarms.ics</strong> → tap <strong>Add All</strong> in Apple Calendar so iOS delivers native Lock Screen banners &amp; chimes at 06:00, 06:20, 06:35, 07:15, 08:00, 08:45, 11:45, 12:45, 15:45, 16:45, 19:15, 20:15, and 22:00 daily.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* =================================================================
+           * PWA INSTALL & STANDALONE HOSTING MODAL
+           * ================================================================= */}
+          {pwaModalOpen && (
+            <div
+              onClick={(e) => e.target === e.currentTarget && setPwaModalOpen(false)}
+              className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+            >
+              <div className="bg-carbon border border-gold/50 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
+                  <h2 className="font-display font-black text-base sm:text-lg text-white uppercase">
+                    INSTALL <span className="text-gold">ORIENTAL ROUTER</span> APP
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => setPwaModalOpen(false)}
+                    className="p-1.5 rounded-lg bg-charcoal text-zinc-400 hover:text-white"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <div className="space-y-3 text-xs text-zinc-300 leading-relaxed">
+                  <div className="p-3 rounded-xl bg-obsidian border border-zinc-800">
+                    <div className="font-mono text-gold font-bold uppercase mb-1">Chrome / Edge / Android</div>
+                    <p>Open in an HTTPS browser tab and click <strong>Install App</strong> in the top bar or the <strong>Install icon</strong> in the browser address bar.</p>
+                  </div>
+                  <div className="p-3 rounded-xl bg-obsidian border border-zinc-800">
+                    <div className="font-mono text-gold font-bold uppercase mb-1">Safari (iPhone / iPad / Mac)</div>
+                    <p>Tap <strong>Share → Add to Home Screen</strong> (or <em>Add to Dock</em> on macOS) for full-screen standalone mode.</p>
+                  </div>
+                  <div className="p-3 rounded-xl bg-obsidian border border-zinc-800 space-y-2">
+                    <div className="font-mono text-crimson-glow font-bold uppercase">Standalone Hosting Bundle</div>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const manifest = {
+                            name: 'ORIENTAL // EXECUTIVE COMMAND ROUTER',
+                            short_name: 'Oriental Router',
+                            start_url: './',
+                            display: 'standalone',
+                            background_color: '#050505',
+                            theme_color: '#050505',
+                            icons: [
+                              { src: './icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+                              { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                            ]
+                          };
+                          downloadFile('manifest.webmanifest', JSON.stringify(manifest, null, 2), 'application/manifest+json');
+                          showToast('Downloaded manifest.webmanifest');
+                        }}
+                        className="px-3 py-1.5 rounded-lg bg-gold text-obsidian font-mono font-bold"
+                      >
+                        manifest.webmanifest
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          downloadFile('sw.js', SW_SOURCE, 'application/javascript');
+                          showToast('Downloaded sw.js');
+                        }}
+                        className="px-3 py-1.5 rounded-lg bg-charcoal border border-zinc-700 text-white font-mono font-bold"
+                      >
+                        sw.js
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
