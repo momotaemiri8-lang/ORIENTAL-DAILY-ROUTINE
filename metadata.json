@@ -2,5 +2,5 @@
   "name": "ORIENTAL // EXECUTIVE COMMAND ROUTER",
   "description": "06:00 AM to 10:00 PM Daily Task & Alarm Router for Visual Music Artist, Graphic Designer, Content Creator & Researcher.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

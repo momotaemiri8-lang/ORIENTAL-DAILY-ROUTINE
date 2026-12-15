@@ -129,39 +129,22 @@ export interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
 }
 
-export type ChatMode = 'fast' | 'general' | 'deep';
-
-export interface AppActionCall {
-  name: string;
-  args: Record<string, unknown>;
-}
-
-export interface ChatMessage {
-  id: string;
-  role: 'user' | 'model';
-  text: string;
-  timestamp: string;
-  modeUsed?: ChatMode;
-  modelUsed?: string;
-  actions?: AppActionCall[];
-  isVoice?: boolean;
-}
-
-export interface AppContextSnapshot {
-  selectedDay: string;
-  activeBlockId: string;
-  activeBlockLabel: string;
-  remainingMMSS: string;
-  completionPct: number;
+export interface StreakDayRecord {
+  dateKey: string;
   doneBlocks: number;
   totalBlocks: number;
-  workHoursLogged: number;
-  workoutLifts: number;
-  pushupTarget: number;
-  pullupTarget: number;
-  hydrationGlasses: number;
-  musicBpm: number;
-  musicKey: string;
-  musicGenre: string;
-  top3Priorities: string[];
+  pct: number;
+  qualified: boolean;
 }
+
+export interface StreakSummary {
+  currentStreak: number;
+  bestStreak: number;
+  todayQualified: boolean;
+  todayPct: number;
+  todayDoneBlocks: number;
+  totalBlocks: number;
+  requiredBlocks: number;
+  recentDays: StreakDayRecord[];
+}
+

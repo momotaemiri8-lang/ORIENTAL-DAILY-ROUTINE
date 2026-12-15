@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatedSplashOverlay } from './components/AnimatedSplashOverlay';
 import {
   BreakfastPlugin,
   BreakOrSleepPlugin,
@@ -13,7 +12,7 @@ import {
   WorkoutPlugin,
 } from './components/BlockPlugins';
 import { CircuitHandshakeEmblem } from './components/CircuitHandshakeEmblem';
-import { OriAssistantDrawer } from './components/OriAssistantDrawer';
+import { StreakTracker } from './components/StreakTracker';
 import {
   OfflineIndicator,
   PWAInstallModal,
@@ -21,12 +20,7 @@ import {
 } from './components/SyncAndPWAModals';
 import { buildDailySchedule, DAILY_ROTATION, WEEKDAYS } from './data/schedule';
 import { usePWAInstall } from './hooks/usePWAInstall';
-import type {
-  AppActionCall,
-  AppContextSnapshot,
-  AppState,
-  ScheduleBlock,
-} from './types/router';
+import type { AppState, ScheduleBlock } from './types/router';
 import {
   buildGoogleCalendarURL,
   buildICSFileContent,
@@ -43,14 +37,12 @@ export default function App() {
   const todayWeekday = WEEKDAYS[todayDate.getDay()];
 
   const [selectedDay, setSelectedDay] = useState<string>(todayWeekday);
-  const [splashVisible, setSplashVisible] = useState(true);
   const [nowClock, setNowClock] = useState(() => new Date());
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [liveAlertsArmed, setLiveAlertsArmed] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
   const [syncModalOpen, setSyncModalOpen] = useState(false);
   const [pwaModalOpen, setPwaModalOpen] = useState(false);
-  const [oriOpen, setOriOpen] = useState(false);
   const [showJumpTop, setShowJumpTop] = useState(false);
   const [resetConfirm, setResetConfirm] = useState(false);
 
@@ -265,7 +257,7 @@ export default function App() {
       window.removeEventListener('scroll', onScroll);
       observer.disconnect();
     };
-  }, [selectedDay, splashVisible]);
+  }, [selectedDay]);
 
   /* Completion Telemetry */
   const stats = useMemo(() => {
@@ -299,203 +291,6 @@ export default function App() {
 
     return { totalBlocks, doneBlocks, totalSub, doneSub, pct, workHours };
   }, [schedule, appState.checkedBlocks, appState.checkedSubtasks]);
-
-  /* Live Context Snapshot for Ori Gemini Chatbot & Live Voice */
-  const appContextSnapshot: AppContextSnapshot = useMemo(
-    () => ({
-      selectedDay,
-      activeBlockId: activeInfo.activeBlock.id,
-      activeBlockLabel: `${activeInfo.activeBlock.phase} — ${activeInfo.activeBlock.role}`,
-      remainingMMSS: formatMMSS(activeInfo.remainingSecs),
-      completionPct: stats.pct,
-      doneBlocks: stats.doneBlocks,
-      totalBlocks: stats.totalBlocks,
-      workHoursLogged: Number(stats.workHours.toFixed(2)),
-      workoutLifts: appState.workout.sets.filter(Boolean).length * 50,
-      pushupTarget: appState.workout.pushupTarget,
-      pullupTarget: appState.workout.pullupTarget,
-      hydrationGlasses: appState.hydrationGlasses,
-      musicBpm: appState.music.bpm,
-      musicKey: appState.music.key,
-      musicGenre: appState.music.genre,
-      top3Priorities: appState.content.top3 || [],
-    }),
-    [selectedDay, activeInfo, stats, appState]
-  );
-
-  /* Execute Interactive Tool Calls from Gemini Chat & Live Voice */
-  const executeAiActions = useCallback(
-    (actions: AppActionCall[]): string[] => {
-      const summaries: string[] = [];
-
-      actions.forEach((act) => {
-        const args = act.args || {};
-
-        if (act.name === 'toggle_block_status') {
-          const blockId = String(args.blockId || '');
-          const completed = Boolean(args.completed);
-          const targetBlock = schedule.find((b) => b.id === blockId);
-          if (targetBlock) {
-            setAppState((prev) => {
-              const nextBlocks = { ...prev.checkedBlocks, [blockId]: completed };
-              const nextSub = { ...prev.checkedSubtasks };
-              targetBlock.subtasks.forEach((_, idx) => {
-                nextSub[`${blockId}-${idx}`] = completed;
-              });
-              const next = { ...prev, checkedBlocks: nextBlocks, checkedSubtasks: nextSub };
-              try {
-                localStorage.setItem(`oriental_router_${todayKey}`, JSON.stringify(next));
-              } catch {
-                // Ignore
-              }
-              return next;
-            });
-            if (soundEnabled) playStudioChime('gold');
-            summaries.push(`${targetBlock.phase} ${completed ? 'marked done' : 'unmarked'}`);
-          }
-        } else if (act.name === 'switch_day_rotation') {
-          const day = String(args.day || '');
-          if ((WEEKDAYS as readonly string[]).includes(day)) {
-            setSelectedDay(day);
-            summaries.push(`Switched runz to ${day}`);
-          }
-        } else if (act.name === 'update_workout_progress') {
-          const action = String(args.action || '');
-          setAppState((prev) => {
-            const w = { ...prev.workout, sets: [...prev.workout.sets] };
-            if (action === 'toggle_set') {
-              const idx = Math.min(3, Math.max(0, Number(args.setNumber || 1) - 1));
-              w.sets[idx] = !w.sets[idx];
-              summaries.push(`Dumbbell Set ${idx + 1} (50) toggled`);
-            } else if (action === 'roll_pushups') {
-              w.pushupTarget = Math.floor(Math.random() * 11) + 10;
-              w.pushupsDone = false;
-              summaries.push(`Rolled ${w.pushupTarget} Press-ups`);
-            } else if (action === 'roll_pullups') {
-              w.pullupTarget = Math.floor(Math.random() * 11) + 10;
-              w.pullupsDone = false;
-              summaries.push(`Rolled ${w.pullupTarget} Pull-ups`);
-            } else if (action === 'mark_pushups_done') {
-              w.pushupsDone = true;
-              summaries.push('Press-ups marked done');
-            } else if (action === 'mark_pullups_done') {
-              w.pullupsDone = true;
-              summaries.push('Pull-ups marked done');
-            }
-            const next = { ...prev, workout: w };
-            try {
-              localStorage.setItem(`oriental_router_${todayKey}`, JSON.stringify(next));
-            } catch {
-              // Ignore
-            }
-            return next;
-          });
-          if (soundEnabled) playStudioChime('crimson');
-        } else if (act.name === 'log_hydration_glass') {
-          const reset = Boolean(args.reset);
-          setAppState((prev) => {
-            const nextCount = reset ? 0 : Math.min(8, (prev.hydrationGlasses || 0) + 1);
-            const next = { ...prev, hydrationGlasses: nextCount };
-            try {
-              localStorage.setItem(`oriental_router_${todayKey}`, JSON.stringify(next));
-            } catch {
-              // Ignore
-            }
-            return next;
-          });
-          summaries.push(reset ? 'Hydration reset' : '+250ml water logged');
-        } else if (act.name === 'set_music_studio_config') {
-          setAppState((prev) => {
-            const m = { ...prev.music };
-            if (typeof args.bpm === 'number') m.bpm = Math.min(180, Math.max(60, args.bpm));
-            if (typeof args.key === 'string') m.key = args.key;
-            if (typeof args.genre === 'string') m.genre = args.genre;
-            if (typeof args.noSpokenIntro === 'boolean') m.noSpokenIntro = args.noSpokenIntro;
-            if (typeof args.appendLyrics === 'string' && args.appendLyrics.trim()) {
-              m.lyrics = m.lyrics
-                ? `${m.lyrics}\n${args.appendLyrics.trim()}`
-                : args.appendLyrics.trim();
-            }
-            const next = { ...prev, music: m };
-            try {
-              localStorage.setItem(`oriental_router_${todayKey}`, JSON.stringify(next));
-            } catch {
-              // Ignore
-            }
-            return next;
-          });
-          if (soundEnabled) playStudioChime('gold');
-          summaries.push('Gbedu Studio updated');
-        } else if (act.name === 'set_design_lab_colors') {
-          setAppState((prev) => {
-            const d = { ...prev.design };
-            if (typeof args.bgHex === 'string' && /^#[0-9A-Fa-f]{6}$/.test(args.bgHex)) {
-              d.bgHex = args.bgHex;
-            }
-            if (typeof args.fgHex === 'string' && /^#[0-9A-Fa-f]{6}$/.test(args.fgHex)) {
-              d.fgHex = args.fgHex;
-            }
-            const next = { ...prev, design: d };
-            try {
-              localStorage.setItem(`oriental_router_${todayKey}`, JSON.stringify(next));
-            } catch {
-              // Ignore
-            }
-            return next;
-          });
-          summaries.push('Design Contrast colors updated');
-        } else if (act.name === 'save_note_or_priority') {
-          const target = String(args.target || '');
-          const text = String(args.text || '').trim();
-          if (text) {
-            setAppState((prev) => {
-              let next = { ...prev };
-              if (target === 'prayer') {
-                next.prayerNote = text;
-                summaries.push('Prayer intention saved');
-              } else if (target === 'research') {
-                next.research = {
-                  ...prev.research,
-                  notes: prev.research.notes ? `${prev.research.notes}\n${text}` : text,
-                };
-                summaries.push('Research note added');
-              } else if (target === 'priority1' || target === 'priority2' || target === 'priority3') {
-                const idx = target === 'priority1' ? 0 : target === 'priority2' ? 1 : 2;
-                const top3 = [...(prev.content.top3 || ['', '', ''])];
-                top3[idx] = text;
-                next.content = { ...prev.content, top3 };
-                summaries.push(`Tomorrow Priority #${idx + 1} locked`);
-              }
-              try {
-                localStorage.setItem(`oriental_router_${todayKey}`, JSON.stringify(next));
-              } catch {
-                // Ignore
-              }
-              return next;
-            });
-          }
-        } else if (act.name === 'scroll_to_block') {
-          const rawId = String(args.targetId || '');
-          const domId = rawId.startsWith('block-') ? `card-${rawId}` : rawId;
-          const el = document.getElementById(domId);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            summaries.push(`Jumped to ${rawId}`);
-          }
-        } else if (act.name === 'play_studio_chime') {
-          const tone = args.tone === 'crimson' ? 'crimson' : 'gold';
-          playStudioChime(tone);
-          if (typeof args.toast === 'string' && args.toast) {
-            showToast(args.toast);
-          }
-          summaries.push('Studio chime ringed');
-        }
-      });
-
-      return summaries;
-    },
-    [schedule, soundEnabled, todayKey, showToast]
-  );
 
   const toggleBlock = (block: ScheduleBlock) => {
     const nextVal = !appState.checkedBlocks[block.id];
@@ -613,9 +408,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Hands-Free Animated Logo Loading Screen */}
-      <AnimatedSplashOverlay visible={splashVisible} onFinish={() => setSplashVisible(false)} />
-
       {/* STICKY TOP NAVIGATION BAR */}
       <header className="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-zinc-800/90">
         <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
@@ -670,16 +462,6 @@ export default function App() {
               <span className="w-2 h-2 rounded-full bg-crimson live-crimson-beacon" />
               <span className="font-bold text-white tabular-nums">{clockStr}</span>
             </div>
-
-            {/* Ori AI Paddy Launch Button */}
-            <button
-              type="button"
-              onClick={() => setOriOpen(true)}
-              className="px-2.5 py-2 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-display font-black text-[11px] tracking-wide transition shadow-sm flex items-center gap-1.5"
-            >
-              <span>🎙️</span>
-              <span>Ori AI</span>
-            </button>
 
             {/* Android & iOS Sync Hub Trigger */}
             <button
@@ -753,15 +535,6 @@ export default function App() {
                 </svg>
               )}
             </button>
-
-            {/* Replay Intro */}
-            <button
-              type="button"
-              onClick={() => setSplashVisible(true)}
-              className="hidden md:inline-block px-2.5 py-2 rounded-xl bg-carbon border border-zinc-800 hover:border-gold/50 font-mono text-[11px] text-zinc-300 hover:text-gold transition"
-            >
-              Intro
-            </button>
           </div>
         </div>
       </header>
@@ -828,25 +601,16 @@ export default function App() {
                 {liveAlertsArmed ? 'Alarms Don Arm Sharp!' : 'Arm Live Alarms'}
               </button>
 
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    playStudioChime('crimson');
-                    showToast(`Test Chime: ${activeInfo.activeBlock.alarmLabel}`);
-                  }}
-                  className="px-3 py-1.5 rounded-xl bg-charcoal hover:bg-zinc-800 border border-zinc-700 font-mono text-xs text-gold-light transition"
-                >
-                  Test Chime
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setOriOpen(true)}
-                  className="px-3 py-1.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/50 font-mono text-xs text-gold-light font-bold transition"
-                >
-                  🎙️ Yarn with Ori
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  playStudioChime('crimson');
+                  showToast(`Test Chime: ${activeInfo.activeBlock.alarmLabel}`);
+                }}
+                className="px-3 py-1.5 rounded-xl bg-charcoal hover:bg-zinc-800 border border-zinc-700 font-mono text-xs text-gold-light transition"
+              >
+                Test Chime
+              </button>
             </div>
           </div>
 
@@ -918,6 +682,13 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* 80%+ CONSECUTIVE DAILY STREAK TRACKER */}
+        <StreakTracker
+          todayKey={todayKey}
+          schedule={schedule}
+          checkedBlocks={appState.checkedBlocks}
+        />
 
         {/* ANDROID & IOS ALARM + CALENDAR SYNC COMMAND STRIP */}
         <section
@@ -1225,42 +996,30 @@ export default function App() {
 
       {/* FOOTER */}
       <footer className="border-t border-zinc-900 bg-obsidian py-6 px-4 text-center font-mono text-xs text-zinc-500">
-        ORIENTAL // NAIJA COMMAND ROUTER • 06:00 AM – 10:00 PM WAT • PWA + GEMINI LIVE READY
+        ORIENTAL // NAIJA COMMAND ROUTER • 06:00 AM – 10:00 PM WAT • PWA READY
       </footer>
 
-      {/* FLOATING ACTION BUTTONS (AI PADDY + JUMP TO TOP) */}
-      <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
-        <button
-          type="button"
-          onClick={() => setOriOpen(true)}
-          aria-label="Talk to Ori AI Assistant"
-          className="px-4 py-3 rounded-2xl bg-crimson hover:bg-crimson-glow text-white font-display font-black text-xs tracking-wide shadow-2xl border border-gold/60 flex items-center gap-2 transition active-sprint-glow"
+      {/* JUMP TO TOP BUTTON */}
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label="Jump to Top"
+        className={`fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-gold hover:bg-gold-light text-obsidian shadow-xl border border-gold-light flex items-center justify-center transition-all duration-300 ${
+          showJumpTop
+            ? 'opacity-100 translate-y-0'
+            : 'opacity-0 translate-y-6 pointer-events-none'
+        }`}
+      >
+        <svg
+          className="w-5 h-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth="2.6"
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-gold-light animate-ping" />
-          <span>🎙️ Yarn With Ori</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label="Jump to Top"
-          className={`w-11 h-11 rounded-full bg-gold hover:bg-gold-light text-obsidian shadow-xl border border-gold-light flex items-center justify-center transition-all duration-300 ${
-            showJumpTop
-              ? 'opacity-100 translate-y-0'
-              : 'opacity-0 translate-y-6 pointer-events-none'
-          }`}
-        >
-          <svg
-            className="w-5 h-5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth="2.6"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />
-          </svg>
-        </button>
-      </div>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+      </button>
 
       {/* TOAST NOTIFICATION BANNER */}
       {toastMsg && (
@@ -1272,15 +1031,6 @@ export default function App() {
 
       {/* OFFLINE STATE INDICATOR */}
       <OfflineIndicator />
-
-      {/* ORI INTERACTIVE GEMINI CHAT & LIVE VOICE DRAWER */}
-      <OriAssistantDrawer
-        open={oriOpen}
-        onClose={() => setOriOpen(false)}
-        appContext={appContextSnapshot}
-        onExecuteActions={executeAiActions}
-        showToast={showToast}
-      />
 
       {/* MODALS */}
       <SyncHubModal
